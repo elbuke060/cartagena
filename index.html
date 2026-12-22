@@ -65,6 +65,7 @@ li{display:grid;grid-template-columns:64px 40px minmax(0,1fr);padding:7px 0}
 .c em{grid-column:1/-1;font-style:normal;font-weight:800;color:var(--bug);font-size:15px}
 .c label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft);cursor:pointer;min-height:44px;margin:-4px -4px 0 0}
 .c input{width:22px;height:22px;margin:0;accent-color:var(--bug)}
+.c .ella{color:var(--ink);margin-top:6px}
 li.m .c{background:var(--meal)}
 li.i .c{background:var(--isl)}
 li.v .c{border-style:dashed}
@@ -159,7 +160,7 @@ footer small{display:block;font-weight:400;opacity:.92;margin-top:6px;font-size:
       </div>
       <ol class="m-lista" id="m-lista"></ol>
     </div>
-    <p class="m-nota">Arrastra para girar; con dos dedos acercas y mueves el mapa. Las distancias siguen las calles y son aproximadas. Los paseos de Lima son una sugerencia para la tarde libre. Los puntos del hotel, Corona Island, el snorkel, el Museo del Chocolate y el muelle del catamarán están por confirmar. Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+    <p class="m-nota">Arrastra para girar; con dos dedos acercas y mueves el mapa. Las distancias siguen las calles y son aproximadas. Los puntos del hotel, Corona Island, el snorkel, el Museo del Chocolate y el muelle del catamarán están por confirmar. Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
   </div>
 </section>
 
@@ -190,37 +191,36 @@ footer small{display:block;font-weight:400;opacity:.92;margin-top:6px;font-size:
 const C=['#4fb3d9','#f5b915','#d6246e','#f07a2b','#7fd1a8','#7fd1a8','#4fb3d9','#c9a7f0'];
 /* tipo: m = comida, v = traslado, i = isla, b = especial */
 const D=[
- {d:1,w:'Día',t:'Un día en Lima',s:'Una escala larga: almuerzo, malecón y atardecer.',a:[
-  ['13:00','Almuerzo en Miraflores','Un buen cebiche para empezar el viaje.','','m','taxi por aplicación; desde el aeropuerto, unos 45–60 min según el tráfico'],
-  ['15:00','Malecón de Miraflores','Paseo tranquilo frente al mar, por el Parque del Amor y Larcomar.','','','a pie, unos 15 min'],
-  ['17:45','Atardecer en Barranco','El Puente de los Suspiros y la bajada al mirador. En verano el sol se pone hacia las 18:30.','','','taxi de 10 min'],
-  ['19:30','Cena y descanso en Barranco','Algo ligero y sin prisa.','','m','a pie']]},
+ {d:1,w:'Día',t:'Un día en Lima',s:'Una escala sencilla: almorzar rico, un café frente al mar y descansar.',a:[
+  ['13:00','Almuerzo en Miraflores','En el lugar que más les guste, sin correr.','','m','taxi por aplicación; desde el aeropuerto, unos 45–60 min según el tráfico','chicharrón de pescado o una milanesa: los hay en casi cualquier cevichería o restaurante criollo.'],
+  ['15:00','Café y malecón','Un paseo corto y sentarse frente al mar en Larcomar. Nada más que cumplir hoy.','','','a pie, unos 15 min'],
+  ['18:30','Cena temprana y ligera','Cerca de Larcomar, sin prisa.','','m','a pie']]},
  {d:2,w:'Día',t:'Llegada y primer paseo',s:'El día empieza con calma y termina en la muralla.',a:[
   ['09:30','Dejar maletas en el hotel','Pide que te las guarden y pregunta si hay check-in temprano.','','v','taxi oficial desde el aeropuerto, unos 25 min hasta Bocagrande'],
   ['10:15','Desayuno en Época Café o Nía Bakery','Hoy no está incluido. Pan recién horneado, café colombiano y jugo natural.','','m','taxi de 10–15 min desde Bocagrande hasta el centro'],
   ['11:30','Paseo corto por Getsemaní','Por la sombra: murales y banderines en el Callejón Angosto. Sin prisa.','','','a pie, unos 10 min cruzando por la Torre del Reloj'],
-  ['13:00','Almuerzo en La Cocina de Pepina','Getsemaní, Calle 25 #9A-06. Cocina costeña casera: mote de queso, posta negra y arroz con coco.','Plato típico','m','a pie, dentro de Getsemaní'],
+  ['13:00','Almuerzo en La Cocina de Pepina','Getsemaní, Calle 25 #9A-06. Cocina costeña casera: mote de queso, posta negra y arroz con coco. No acepta reservas: lleguen puntuales.','Plato típico','m','a pie, dentro de Getsemaní','pregunta por pescado frito o carne con arroz. No publica su carta, así que confírmalo al llegar.'],
   ['15:00','Check-in y siesta','A descansar en las horas de más calor.','','','taxi de 10–15 min hasta Bocagrande'],
   ['16:30','Recorrido por el centro histórico','En este orden, todo a pocos pasos: Torre del Reloj, Plaza de los Coches, Plaza de la Aduana y Plaza Santo Domingo con su iglesia.','','','taxi de 10–15 min desde el hotel hasta la Torre del Reloj'],
   ['17:50','Atardecer en la muralla','Sobre el Baluarte de Santo Domingo; el sol se pone hacia las 18:15. Es el atardecer más recomendado de la ciudad.','','','a pie, 5 min desde la Plaza Santo Domingo'],
-  ['19:30','Cena en la Plaza de la Trinidad','Getsemaní de noche: artistas callejeros y comida en la calle.','Prueba una arepa de huevo','m','a pie unos 15–20 min o taxi de 5 min'],
+  ['19:30','Cena en la Plaza de la Trinidad','Getsemaní de noche: artistas callejeros y comida en la calle.','Prueba una arepa de huevo','m','a pie unos 15–20 min o taxi de 5 min','una arepa con queso o con carne.'],
   ['21:30','Regreso al hotel','A dormir temprano.','','v','taxi de 10–15 min hasta Bocagrande']]},
  {d:3,w:'Día',t:'Un día especial',s:'Un día tranquilo y bonito, casi todo dentro de la ciudad amurallada: compras, atardecer en una azotea, coche de caballos y una gran cena. Lo clásico de Cartagena para una ocasión especial.',b:1,a:[
   ['08:30','Desayuno sin prisa','Si celebran algo, pidan al hotel con días de anticipación una torta pequeña o flores.','','b'],
   ['10:30','Compras en La Serrezuela','El mall dentro de la ciudad amurallada, en una antigua plaza de toros. Con aire acondicionado: para mirar tiendas con calma.','','b','taxi de unos 15 min desde Bocagrande'],
-  ['13:00','Almuerzo en Sabine Bistró & Lounge','Bistró con carnes, horno de leña y cócteles. (Le Grazie no aparece en las guías: confirma el nombre si prefieres pastas.)','','m','en el mismo mall, segundo piso'],
+  ['13:00','Almuerzo en Sabine Bistró & Lounge','Bistró con horno de leña, carnes y hamburguesas, con aire acondicionado.','','m','en el mismo mall, pisos 2 y 3','lo más parecido a una milanesa: pollo apanado gratinado con fettuccine o deditos de pollo con papas (están en el menú de niños: pregunta si lo sirven a adultos), o el sándwich de pollo apanado.'],
   ['14:30','Siesta y arreglarse','Las horas de más calor, en el hotel. Así llegan descansados y bien vestidos a la noche.','','','taxi de unos 15 min hasta Bocagrande'],
   ['17:15','Brindis al atardecer en Alyzia Rooftop','La azotea del Hotel Movich, Calle Vélez Danies #4-39, la más recomendada del centro para el atardecer. Champaña con las cúpulas de fondo. No hace falta ser huésped.','El momento del día','b','taxi de 10–15 min desde Bocagrande: salgan unos 25 min antes'],
-  ['18:45','Coche de caballos por la ciudad iluminada','Unos 45 minutos por las calles coloniales. Pide que lo decoren con flores, acuerda el precio antes y que termine en la puerta de Carmen.','','b','los coches esperan junto a la Torre del Reloj, a 5–10 min a pie'],
-  ['20:00','Cena especial en Carmen','En un antiguo palacio colonial. Menú degustación de cocina colombiana. Si celebran algo, avisen al reservar.','Reserva con 4 semanas o más','b','el coche de caballos los deja en la puerta'],
-  ['22:30','Paseo corto por San Diego y regreso','Unas calles iluminadas alrededor de Carmen antes de tomar el taxi. Si aún tienen ganas, Alquímico queda cerca para una última copa sentados.','','b','taxi de 10–15 min hasta Bocagrande']]},
+  ['18:45','Coche de caballos por la ciudad iluminada','Unos 45 minutos por las calles coloniales. Pide que lo decoren con flores, acuerda el precio antes y que termine en la puerta del Hotel Casa San Agustín.','','b','los coches esperan junto a la Torre del Reloj, a 5–10 min a pie'],
+  ['20:00','Cena especial en Alma','En el patio colonial del Hotel Casa San Agustín, junto a la piscina y el antiguo acueducto. Pide una mesa en el patio y, si celebran algo, avisa al reservar.','Reserva con 4 semanas o más','b','el coche de caballos los deja en la puerta','pollo asado, lomo de res, hamburguesa con papas o empanaditas de carne. Todo está en su carta.'],
+  ['22:30','Paseo corto por el centro y regreso','Unas calles iluminadas alrededor de Alma antes de tomar el taxi. Si aún tienen ganas, Alquímico queda cerca para una última copa sentados.','','b','taxi de 10–15 min hasta Bocagrande']]},
  {d:4,w:'Día',t:'Castillo y museos',s:'La historia de la ciudad, temprano antes del calor.',a:[
   ['08:00','Desayuno en el hotel','Incluido.','Incluido','m'],
   ['09:00','Castillo San Felipe de Barajas','La mayor fortaleza española en América. Recorre sus túneles; hay poca sombra, lleva agua y sombrero.','','','taxi de unos 15 min desde Bocagrande'],
   ['10:45','Parada fotográfica en Las Botas Viejas','El monumento a los zapatos de Luis Carlos López.','','','a pie, 3 min detrás del Castillo'],
   ['11:15','Museo Naval del Caribe','Junto a la iglesia de San Pedro Claver. La historia de los piratas y los asedios a Cartagena.','','','taxi de 10 min de vuelta al centro'],
-  ['13:00','Almuerzo en Alma','En el Hotel Casa San Agustín. Cocina colombiana y del Caribe en una casona colonial, con aire fresco.','Reserva antes','m','a pie, unos 5–10 min'],
-  ['15:00','Palacio de la Inquisición','En la Plaza de Bolívar. Si les queda energía, el Museo del Oro Zenú está enfrente y es gratis.','','','a pie, unos 5 min'],
+  ['13:00','Almuerzo en Juan del Mar','En una casa antigua frente a la Plaza de San Diego, una de las más bonitas del centro. Pescados, pizzas de masa fina y ambiente caribeño.','Reserva antes','m','taxi de 5–10 min, o a pie unos 15 min','el chicharrón de pescado, que una guía local destaca. También hay pizza y lomo a la parrilla.'],
+  ['15:00','Palacio de la Inquisición','En la Plaza de Bolívar. Si les queda energía, el Museo del Oro Zenú está enfrente y es gratis.','','','a pie, unos 10–15 min, pasando por calles con balcones y buganvillas: buen momento para fotos'],
   ['16:15','Descanso en el hotel','Para recargar antes de la noche.','','','taxi de 10–15 min hasta Bocagrande'],
   ['20:00','Chiva rumbera','Bus típico de colores con música en vivo por la ciudad. No hace falta bailar.','Plan nocturno','','muchas recogen en el hotel: pregúntalo al reservar'],
   ['22:00','Mochila para la isla y a dormir temprano','Una noche en Corona: traje de baño, bloqueador biodegradable, pastillas para el mareo y efectivo. El traje de baño, a mano: el snorkel es antes del check-in.']]},
@@ -229,7 +229,7 @@ const D=[
   ['06:15','Taxi del hotel al muelle','Confirma con la isla de qué muelle sale el bote. Lleva efectivo para la tasa portuaria.','','v','taxi de 10–15 min al Muelle de La Bodeguita, junto a la Torre del Reloj, o unos 20 min si sale del Club Náutico, en Manga'],
   ['07:00','Llegada al muelle','El bote sale a las 7:30. Temprano el mar suele estar más calmo.','','v'],
   ['09:00','Buceo o snorkel en los corales','Actividad fuera de la isla, antes del check-in: vayan con el traje de baño puesto. Bloqueador biodegradable.','','i'],
-  ['13:00','Almuerzo en la isla','Pescado frito, arroz con coco y patacones frente al mar.','','m'],
+  ['13:00','Almuerzo en la isla','Pescado frito, arroz con coco y patacones frente al mar.','','m','','avisa a la isla al reservar si prefieren platos simples, sin picante.'],
   ['14:00','Check-in en el bungalow','','','i'],
   ['16:00','Clase de cocina','Confirma la hora con la isla.','','i'],
   ['18:15','Atardecer en la isla','','','i'],
@@ -240,19 +240,21 @@ const D=[
   ['13:00','Almuerzo en la isla','','','m'],
   ['15:00','Regreso en bote al Club Náutico','El viento levanta el mar por la tarde: puede moverse bastante. Toma la pastilla para el mareo media hora antes.','','v'],
   ['16:30','Check-in en el hotel de la ciudad','Descansen: fue un día de sol y mar.','','v','taxi de unos 20 min desde el Club Náutico, en Manga, hasta Bocagrande'],
-  ['20:00','Cena en La Vitrola','Centro histórico. Un clásico de cocina cubana y colombiana con música en vivo, ambiente de La Habana vieja.','Reserva antes','m','taxi de 10–15 min desde Bocagrande']]},
+  ['20:00','Cena en La Vitrola','Centro histórico. Un clásico de cocina cubana y caribeña con son en vivo, ambiente de La Habana vieja.','Reserva antes','m','taxi de 10–15 min desde Bocagrande','hamburguesa de la casa, langostinos apanados o filete de pescado con mantequilla de limón. El jerk chicken es picante.']]},
  {d:7,w:'Día',t:'Getsemaní, catamarán y despedida',s:'Último día completo en Cartagena.',a:[
   ['08:00','Desayuno en el hotel','Incluido.','Incluido','m'],
   ['10:00','Café y paseo por Getsemaní','Murales, sombrillas colgadas y la Calle de la Sierpe.','','','taxi de unos 15 min desde Bocagrande'],
   ['11:00','Museo del Chocolate','Si quieren, hagan el taller «Bean to Bar» y prepárense su propia barra. Confirma la dirección al reservar (museodelchocolate.com.co).','','','taxi de 5–10 min: las guías dan dos direcciones, confírmala'],
-  ['12:30','Almuerzo en Buena Vida Marisquería','Centro histórico. Mariscos caribeños y una terraza con vista a los techos de la ciudad.','','m','taxi de 5–10 min'],
+  ['12:30','Almuerzo en Buena Vida Marisquería','Centro histórico. Pide mesa en la terraza, con vista a los techos coloniales. Los imperdibles: el ceviche y el robalo frito.','','m','taxi de 5–10 min','calamares crocantes, nachos de pollo o arroz salteado con pollo.'],
   ['14:00','Descanso en el hotel','Descanso corto antes del catamarán. Si quieren regalos, cómprenlos en el centro antes de tomar el taxi.','','','taxi de 10–15 min hasta Bocagrande'],
   ['15:45','Traslado al muelle y check-in del catamarán','Confirma el muelle con la empresa del catamarán.','','v','taxi de 10–15 min: salgan a las 15:30'],
   ['16:30','Catamarán al atardecer por la bahía','El sol se pone hacia las 18:15. Lleva una chaqueta ligera: hay brisa fuerte en el agua.','El momento del día'],
-  ['20:00','Cena de despedida en Celele','Getsemaní, Calle del Espíritu Santo. Uno de los mejores de Latinoamérica, con cocina del Caribe colombiano. Pasa de almuerzo a cena: las guías solo mencionan turnos de noche. Confirma al reservar: +57 301 742 0389.','Reserva ya','m','taxi de 5 min desde el muelle']]}
+  ['20:00','Cena de despedida en Candé','San Diego. Cocina cartagenera con música y danza folclórica en vivo: la mejor forma de cerrar el viaje. Al reservar, confirma la hora del show.','Reserva antes','m','taxi de unos 10 min desde el muelle','medio pollo a la parrilla con yuca frita, pescado frito entero o empanaditas de carne para compartir.']]}
 ];
 const T=[
- ['Reservas','Carmen y Celele se llenan: reserva con 3 o 4 semanas. También Alma, La Vitrola y el catamarán.'],
+ ['Reserva primero','Lo que más se llena, en este orden: Corona Island, la cena en Alma (mesa en el patio), el catamarán, Candé, La Vitrola y la chiva. Mejor con un mes de anticipación.'],
+ ['Comida sencilla','Hay algo fácil de comer en cada comida. Para pedir: «apanado» es empanizado, «patacones» son plátanos fritos y «sin picante» se entiende en todos lados. Las cartas cambian: revísalas unos días antes.'],
+ ['Si quieren alta cocina','Carmen y Celele son excelentes, pero sus platos son de autor y poco conocidos. Por eso no están en el plan; si se animan, cambien una de las cenas.'],
  ['Corona Island','Confirma el muelle de salida, qué comidas incluye y si el hotel te guarda las maletas. Lleva efectivo para la tasa portuaria y pastillas para el mareo.'],
  ['Calor de verdad','Unos 31 °C todo el día. Bloqueador, sombrero, agua y actividades al aire libre temprano.'],
  ['Clima','De diciembre a marzo es época seca y con brisa: casi sin lluvia, aunque el mar a veces está picado en la lancha.'],
@@ -265,9 +267,9 @@ const nav=document.getElementById('nav');
 nav.innerHTML=D.map(x=>`<a href="#dia-${x.d}">${x.w} <b>${x.d}</b></a>`).join('');
 document.getElementById('days').innerHTML=D.map((x,i)=>`<section class="day${x.b?' bday':''}" id="dia-${x.d}">
  <div class="dh"><div class="date" style="background:${C[i]}">${x.w}<span>${x.d}</span></div><div><h2>${x.t}</h2><p>${x.s}</p>${x.w2?`<span class="where">${x.w2}</span>`:''}</div></div>
- ${x.b?'<div class="ban"><b>Para celebrar</b>Compras en La Serrezuela, brindis al atardecer en una azotea, coche de caballos y cena en Carmen.</div>':''}
+ ${x.b?'<div class="ban"><b>Para celebrar</b>Compras en La Serrezuela, brindis al atardecer en una azotea, coche de caballos y cena en el patio de Alma.</div>':''}
  <ol>${x.a.map((a,j)=>{const id=x.d+'-'+j,on=S[id];return `<li class="${a[4]||''}${on?' done':''}"><span class="t">${a[0]}</span><span class="dot" style="background:${a[4]==='b'?'#d6246e':C[i]}"></span>
- <div class="c"><h3>${a[1]}</h3><label><input type="checkbox" data-id="${id}" ${on?'checked':''} aria-label="Hecho: ${a[1]}"> Hecho</label>${a[2]?`<p>${a[2]}</p>`:''}${a[5]?`<span class="go">→ Cómo llegar: ${a[5]}</span>`:''}${a[3]?`<em>${a[3]}</em>`:''}</div></li>`}).join('')}</ol></section>`).join('');
+ <div class="c"><h3>${a[1]}</h3><label><input type="checkbox" data-id="${id}" ${on?'checked':''} aria-label="Hecho: ${a[1]}"> Hecho</label>${a[2]?`<p>${a[2]}</p>`:''}${a[5]?`<span class="go">→ Cómo llegar: ${a[5]}</span>`:''}${a[6]?`<p class="ella"><b>Algo sencillo:</b> ${a[6]}</p>`:''}${a[3]?`<em>${a[3]}</em>`:''}</div></li>`}).join('')}</ol></section>`).join('');
 document.getElementById('tips').innerHTML=T.map(t=>`<div class="tip"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
 const total=D.reduce((n,x)=>n+x.a.length,0);
 const upd=()=>{const n=Object.values(S).filter(v=>v===true).length;document.getElementById('ptxt').textContent=`${n} de ${total} hechos`;document.getElementById('pbar').style.width=(n/total*100)+'%'};
