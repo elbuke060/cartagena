@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Siete días entre Lima y Cartagena</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffdf7;--ink:#1c1a17;--soft:#5b564d;--sea:#0a8f95;--sun:#f5b915;--bug:#d6246e;--card:#fff;--line:#eadfc8;--meal:#fff4d1;--isl:#e3f6f6;--bd:#fde4ee}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f2230;--ink:#f3efe6;--soft:#b9c4cc;--sea:#0b6f78;--bug:#ff5c9c;--card:#16303f;--line:#24485b;--meal:#2b3326;--isl:#123d47;--bd:#3d1f33}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f2230;--ink:#f3efe6;--soft:#b9c4cc;--sea:#0b6f78;--bug:#ff5c9c;--card:#16303f;--line:#24485b;--meal:#2b3326;--isl:#123d47;--bd:#3d1f33}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",-apple-system,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+
+header{background:var(--sea);color:#fff;overflow:hidden;padding-top:env(safe-area-inset-top)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end;padding-top:48px}
+header h1{font-size:clamp(36px,6.2vw,72px);margin-bottom:14px}
+header p{font-size:19px;max-width:30em;margin:0 0 18px}
+.pill{display:inline-block;background:var(--sun);color:#1c1a17;font-weight:800;padding:8px 16px;border-radius:99px;margin-bottom:40px}
+header svg{display:block;width:100%;height:auto}
+@media(max-width:820px){header .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}.pill{margin-bottom:8px}header p{font-size:17px}}
+
+nav{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top)}
+nav .scroll{display:flex;gap:6px;padding:8px max(16px,env(safe-area-inset-left));max-width:1240px;margin:0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:inherit;font-weight:800;padding:10px 12px;border-radius:12px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+nav a b{color:var(--bug)}
+
+.prog{display:flex;align-items:center;gap:14px;margin:32px 0 8px;font-weight:700}
+.bar{flex:1;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--bug);transition:width .3s}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);margin-bottom:8px}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:14px;height:14px;border-radius:4px;border:2px solid var(--line)}
+
+section.day{padding:36px 0 12px}
+.dh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:20px}
+.date{width:92px;height:92px;border-radius:20px;display:grid;place-content:center;text-align:center;color:#1c1a17;font-weight:800;line-height:1.1}
+.date span{font-family:"Alfa Slab One",serif;font-size:40px;font-weight:400}
+.dh h2{font-size:clamp(26px,4vw,42px)}
+.dh p{margin:6px 0 0;color:var(--soft)}
+.where{display:inline-block;margin-top:8px;font-size:14px;font-weight:800;padding:4px 12px;border-radius:99px;background:var(--isl);color:var(--ink)}
+.bday .date{background:var(--bug)!important;color:#fff}
+.bday .dh h2{color:var(--bug)}
+.ban{background:var(--bug);color:#fff;border-radius:20px;padding:18px 20px;margin:0 0 20px;font-weight:700}
+.ban b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:24px;margin-bottom:4px}
+
+ol{list-style:none;margin:0;padding:0;position:relative}
+ol::before{content:"";position:absolute;left:83px;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--line)}
+li{display:grid;grid-template-columns:64px 40px minmax(0,1fr);padding:7px 0}
+.t{font-weight:800;padding-top:15px;text-align:right;padding-right:10px;font-variant-numeric:tabular-nums}
+.dot{width:20px;height:20px;border-radius:50%;margin:17px auto 0;border:4px solid var(--bg);position:relative;z-index:1}
+.c{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.c h3{font-size:20px;font-family:"Nunito Sans",sans-serif;font-weight:800;line-height:1.25;padding-top:6px}
+.c p{margin:0;grid-column:1/-1;color:var(--soft)}
+.c .go{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--soft);margin-top:4px}
+.c em{grid-column:1/-1;font-style:normal;font-weight:800;color:var(--bug);font-size:15px}
+.c label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft);cursor:pointer;min-height:44px;margin:-4px -4px 0 0}
+.c input{width:22px;height:22px;margin:0;accent-color:var(--bug)}
+li.m .c{background:var(--meal)}
+li.i .c{background:var(--isl)}
+li.v .c{border-style:dashed}
+li.b .c{background:var(--bd);border-color:var(--bug)}
+li.done .c{opacity:.55}li.done h3{text-decoration:line-through}
+@media(max-width:560px){
+ body{font-size:16px}
+ ol::before{left:55px}
+ li{grid-template-columns:44px 24px minmax(0,1fr)}
+ .t{font-size:13px;padding-right:4px}
+ .dot{width:16px;height:16px;border-width:3px}
+ .c{padding:10px 12px}.c h3{font-size:17px}
+ .date{width:72px;height:72px;border-radius:16px;font-size:14px}.date span{font-size:30px}
+ .dh{gap:12px}
+}
+
+.tips{background:var(--sun);color:#1c1a17;margin-top:44px;padding:44px 0}
+.tips h2{font-size:clamp(28px,4vw,44px);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.tip{background:#fff;border-radius:16px;padding:16px 18px}
+.tip b{display:block;font-size:18px;margin-bottom:4px}
+.tip p{margin:0}
+footer{background:var(--bug);color:#fff;padding:26px 0 calc(26px + env(safe-area-inset-bottom));font-weight:700}
+footer p{margin:0}
+footer small{display:block;font-weight:400;opacity:.92;margin-top:6px;font-size:14px}
+</style>
+<link rel="stylesheet" href="mapa.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Siete días entre Lima y Cartagena</h1>
+      <p>Un día en Lima y seis en Cartagena de Indias, entre murallas, mar turquesa y música en la calle.</p>
+      <span class="pill" id="count">7 días, con mapa 3D</span>
+    </div>
+    <svg viewBox="0 0 600 380" role="img" aria-label="Fachadas coloniales de colores con balcones de madera, buganvillas y la Torre del Reloj">
+      <circle cx="510" cy="70" r="40" fill="#f5b915"/>
+      <rect x="262" y="60" width="76" height="320" fill="#f3e3b5"/>
+      <rect x="252" y="140" width="96" height="14" fill="#e0c98d"/>
+      <path d="M262 60 L300 18 L338 60Z" fill="#c9502e"/>
+      <circle cx="300" cy="100" r="22" fill="#fff" stroke="#1c1a17" stroke-width="4"/>
+      <path d="M300 100 V86 M300 100 H311" stroke="#1c1a17" stroke-width="4" stroke-linecap="round"/>
+      <path d="M278 380 V250 a22 22 0 0 1 44 0 V380Z" fill="#7a4a2b"/>
+      <rect x="0" y="160" width="130" height="220" fill="#f5b915"/>
+      <rect x="0" y="150" width="136" height="14" fill="#c9502e"/>
+      <rect x="22" y="196" width="34" height="50" fill="#3a6b4f"/><rect x="76" y="196" width="34" height="50" fill="#3a6b4f"/>
+      <rect x="10" y="244" width="112" height="10" fill="#7a4a2b"/>
+      <path d="M14 254 V276 M30 254 V276 M46 254 V276 M62 254 V276 M78 254 V276 M94 254 V276 M110 254 V276" stroke="#7a4a2b" stroke-width="4"/>
+      <rect x="10" y="274" width="112" height="6" fill="#7a4a2b"/>
+      <rect x="44" y="300" width="44" height="80" rx="4" fill="#0a5a5e"/>
+      <rect x="130" y="200" width="132" height="180" fill="#4fb3d9"/>
+      <rect x="130" y="190" width="132" height="12" fill="#fff"/>
+      <rect x="150" y="228" width="30" height="46" fill="#fff"/><rect x="212" y="228" width="30" height="46" fill="#fff"/>
+      <rect x="176" y="300" width="40" height="80" fill="#7a4a2b"/>
+      <rect x="338" y="150" width="128" height="230" fill="#f08bb0"/>
+      <rect x="332" y="140" width="140" height="14" fill="#c9502e"/>
+      <rect x="358" y="186" width="32" height="50" fill="#fff"/><rect x="414" y="186" width="32" height="50" fill="#fff"/>
+      <rect x="346" y="236" width="112" height="10" fill="#3a6b4f"/>
+      <path d="M350 246 V268 M366 246 V268 M382 246 V268 M398 246 V268 M414 246 V268 M430 246 V268 M446 246 V268" stroke="#3a6b4f" stroke-width="4"/>
+      <rect x="346" y="266" width="112" height="6" fill="#3a6b4f"/>
+      <rect x="380" y="300" width="44" height="80" rx="4" fill="#7a4a2b"/>
+      <rect x="466" y="190" width="134" height="190" fill="#f07a2b"/>
+      <rect x="466" y="180" width="134" height="12" fill="#fff"/>
+      <rect x="490" y="220" width="32" height="50" fill="#fff"/><rect x="546" y="220" width="32" height="50" fill="#fff"/>
+      <rect x="512" y="300" width="44" height="80" fill="#0a5a5e"/>
+      <g fill="#d6246e">
+        <circle cx="12" cy="168" r="14"/><circle cx="34" cy="176" r="11"/><circle cx="20" cy="190" r="9"/><circle cx="120" cy="250" r="10"/><circle cx="128" cy="266" r="8"/>
+        <circle cx="462" cy="150" r="16"/><circle cx="476" cy="168" r="12"/><circle cx="458" cy="176" r="10"/><circle cx="470" cy="192" r="8"/><circle cx="350" cy="232" r="9"/>
+        <circle cx="595" cy="200" r="14"/><circle cx="580" cy="212" r="9"/>
+      </g>
+      <g fill="#3a6b4f"><circle cx="26" cy="160" r="6"/><circle cx="472" cy="140" r="6"/><circle cx="482" cy="184" r="5"/></g>
+    </svg>
+  </div>
+</header>
+
+<section class="mapa" id="mapa">
+  <div class="wrap">
+    <h2>El recorrido en 3D</h2>
+    <p class="sub">Elige un día y pulsa «Ver recorrido». La luz cambia con la hora de cada parada.</p>
+    <div class="m-dias" id="m-dias" role="group" aria-label="Elegir día"></div>
+    <div class="m-caja">
+      <div class="m-vista" id="m-vista">
+        <svg id="m-lineas" aria-hidden="true"></svg>
+        <div class="m-pins" id="m-pins"></div>
+        <div class="m-zoom"><button type="button" id="m-mas" aria-label="Acercar">+</button><button type="button" id="m-menos" aria-label="Alejar">−</button><button type="button" id="m-todo" aria-label="Ver el día completo">Todo</button></div>
+        <div class="m-pie">
+          <div class="bt"><button type="button" class="paso" id="m-ant" aria-label="Parada anterior">‹</button><button type="button" class="play" id="m-play">Ver recorrido</button><button type="button" class="paso" id="m-sig" aria-label="Parada siguiente">›</button></div>
+          <div class="m-ahora" aria-live="polite"><span id="m-hora"></span><b id="m-tit"></b><span id="m-det"></span></div>
+        </div>
+      </div>
+      <ol class="m-lista" id="m-lista"></ol>
+    </div>
+    <p class="m-nota">Arrastra para girar; con dos dedos acercas y mueves el mapa. Las distancias siguen las calles y son aproximadas. Los paseos de Lima son una sugerencia para la tarde libre. Los puntos del hotel, Corona Island, el snorkel, el Museo del Chocolate y el muelle del catamarán están por confirmar. Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+  </div>
+</section>
+
+<nav aria-label="Días del viaje"><div class="scroll" id="nav"></div></nav>
+
+<main class="wrap">
+  <div class="prog"><span id="ptxt">0 de 0 hechos</span><div class="bar"><i id="pbar"></i></div></div>
+  <div class="key"><span><i style="background:var(--meal)"></i>Comidas</span><span><i style="background:var(--isl)"></i>Corona Island</span><span><i style="background:var(--bd);border-color:var(--bug)"></i>Día especial</span><span><i style="border-style:dashed"></i>Traslados</span></div>
+  <div id="days"></div>
+</main>
+
+<section class="tips">
+  <div class="wrap">
+    <h2>Antes de ir</h2>
+    <div class="grid" id="tips"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>¡Buen viaje!</p>
+    <small>Horarios orientativos. Confirma horarios y precios con cada lugar, el hotel y la isla antes de ir.</small>
+  </div>
+</footer>
+
+<script>
+{
+const C=['#4fb3d9','#f5b915','#d6246e','#f07a2b','#7fd1a8','#7fd1a8','#4fb3d9','#c9a7f0'];
+/* tipo: m = comida, v = traslado, i = isla, b = especial */
+const D=[
+ {d:1,w:'Día',t:'Un día en Lima',s:'Una escala larga: almuerzo, malecón y atardecer.',a:[
+  ['13:00','Almuerzo en Miraflores','Un buen cebiche para empezar el viaje.','','m','taxi por aplicación; desde el aeropuerto, unos 45–60 min según el tráfico'],
+  ['15:00','Malecón de Miraflores','Paseo tranquilo frente al mar, por el Parque del Amor y Larcomar.','','','a pie, unos 15 min'],
+  ['17:45','Atardecer en Barranco','El Puente de los Suspiros y la bajada al mirador. En verano el sol se pone hacia las 18:30.','','','taxi de 10 min'],
+  ['19:30','Cena y descanso en Barranco','Algo ligero y sin prisa.','','m','a pie']]},
+ {d:2,w:'Día',t:'Llegada y primer paseo',s:'El día empieza con calma y termina en la muralla.',a:[
+  ['09:30','Dejar maletas en el hotel','Pide que te las guarden y pregunta si hay check-in temprano.','','v','taxi oficial desde el aeropuerto, unos 25 min hasta Bocagrande'],
+  ['10:15','Desayuno en Época Café o Nía Bakery','Hoy no está incluido. Pan recién horneado, café colombiano y jugo natural.','','m','taxi de 10–15 min desde Bocagrande hasta el centro'],
+  ['11:30','Paseo corto por Getsemaní','Por la sombra: murales y banderines en el Callejón Angosto. Sin prisa.','','','a pie, unos 10 min cruzando por la Torre del Reloj'],
+  ['13:00','Almuerzo en La Cocina de Pepina','Getsemaní, Calle 25 #9A-06. Cocina costeña casera: mote de queso, posta negra y arroz con coco.','Plato típico','m','a pie, dentro de Getsemaní'],
+  ['15:00','Check-in y siesta','A descansar en las horas de más calor.','','','taxi de 10–15 min hasta Bocagrande'],
+  ['16:30','Recorrido por el centro histórico','En este orden, todo a pocos pasos: Torre del Reloj, Plaza de los Coches, Plaza de la Aduana y Plaza Santo Domingo con su iglesia.','','','taxi de 10–15 min desde el hotel hasta la Torre del Reloj'],
+  ['17:50','Atardecer en la muralla','Sobre el Baluarte de Santo Domingo; el sol se pone hacia las 18:15. Es el atardecer más recomendado de la ciudad.','','','a pie, 5 min desde la Plaza Santo Domingo'],
+  ['19:30','Cena en la Plaza de la Trinidad','Getsemaní de noche: artistas callejeros y comida en la calle.','Prueba una arepa de huevo','m','a pie unos 15–20 min o taxi de 5 min'],
+  ['21:30','Regreso al hotel','A dormir temprano.','','v','taxi de 10–15 min hasta Bocagrande']]},
+ {d:3,w:'Día',t:'Un día especial',s:'Un día tranquilo y bonito, casi todo dentro de la ciudad amurallada: compras, atardecer en una azotea, coche de caballos y una gran cena. Lo clásico de Cartagena para una ocasión especial.',b:1,a:[
+  ['08:30','Desayuno sin prisa','Si celebran algo, pidan al hotel con días de anticipación una torta pequeña o flores.','','b'],
+  ['10:30','Compras en La Serrezuela','El mall dentro de la ciudad amurallada, en una antigua plaza de toros. Con aire acondicionado: para mirar tiendas con calma.','','b','taxi de unos 15 min desde Bocagrande'],
+  ['13:00','Almuerzo en Sabine Bistró & Lounge','Bistró con carnes, horno de leña y cócteles. (Le Grazie no aparece en las guías: confirma el nombre si prefieres pastas.)','','m','en el mismo mall, segundo piso'],
+  ['14:30','Siesta y arreglarse','Las horas de más calor, en el hotel. Así llegan descansados y bien vestidos a la noche.','','','taxi de unos 15 min hasta Bocagrande'],
+  ['17:15','Brindis al atardecer en Alyzia Rooftop','La azotea del Hotel Movich, Calle Vélez Danies #4-39, la más recomendada del centro para el atardecer. Champaña con las cúpulas de fondo. No hace falta ser huésped.','El momento del día','b','taxi de 10–15 min desde Bocagrande: salgan unos 25 min antes'],
+  ['18:45','Coche de caballos por la ciudad iluminada','Unos 45 minutos por las calles coloniales. Pide que lo decoren con flores, acuerda el precio antes y que termine en la puerta de Carmen.','','b','los coches esperan junto a la Torre del Reloj, a 5–10 min a pie'],
+  ['20:00','Cena especial en Carmen','En un antiguo palacio colonial. Menú degustación de cocina colombiana. Si celebran algo, avisen al reservar.','Reserva con 4 semanas o más','b','el coche de caballos los deja en la puerta'],
+  ['22:30','Paseo corto por San Diego y regreso','Unas calles iluminadas alrededor de Carmen antes de tomar el taxi. Si aún tienen ganas, Alquímico queda cerca para una última copa sentados.','','b','taxi de 10–15 min hasta Bocagrande']]},
+ {d:4,w:'Día',t:'Castillo y museos',s:'La historia de la ciudad, temprano antes del calor.',a:[
+  ['08:00','Desayuno en el hotel','Incluido.','Incluido','m'],
+  ['09:00','Castillo San Felipe de Barajas','La mayor fortaleza española en América. Recorre sus túneles; hay poca sombra, lleva agua y sombrero.','','','taxi de unos 15 min desde Bocagrande'],
+  ['10:45','Parada fotográfica en Las Botas Viejas','El monumento a los zapatos de Luis Carlos López.','','','a pie, 3 min detrás del Castillo'],
+  ['11:15','Museo Naval del Caribe','Junto a la iglesia de San Pedro Claver. La historia de los piratas y los asedios a Cartagena.','','','taxi de 10 min de vuelta al centro'],
+  ['13:00','Almuerzo en Alma','En el Hotel Casa San Agustín. Cocina colombiana y del Caribe en una casona colonial, con aire fresco.','Reserva antes','m','a pie, unos 5–10 min'],
+  ['15:00','Palacio de la Inquisición','En la Plaza de Bolívar. Si les queda energía, el Museo del Oro Zenú está enfrente y es gratis.','','','a pie, unos 5 min'],
+  ['16:15','Descanso en el hotel','Para recargar antes de la noche.','','','taxi de 10–15 min hasta Bocagrande'],
+  ['20:00','Chiva rumbera','Bus típico de colores con música en vivo por la ciudad. No hace falta bailar.','Plan nocturno','','muchas recogen en el hotel: pregúntalo al reservar'],
+  ['22:00','Mochila para la isla y a dormir temprano','Una noche en Corona: traje de baño, bloqueador biodegradable, pastillas para el mareo y efectivo. El traje de baño, a mano: el snorkel es antes del check-in.']]},
+ {d:5,w:'Día',t:'Corona Island',s:'Salida temprano hacia las islas del Rosario, antes de que se llenen.',w2:'Noche en Corona Island',a:[
+  ['06:00','Desayuno para llevar','El desayuno del hotel aún no estará listo: pídelo para llevar la noche anterior.','','m'],
+  ['06:15','Taxi del hotel al muelle','Confirma con la isla de qué muelle sale el bote. Lleva efectivo para la tasa portuaria.','','v','taxi de 10–15 min al Muelle de La Bodeguita, junto a la Torre del Reloj, o unos 20 min si sale del Club Náutico, en Manga'],
+  ['07:00','Llegada al muelle','El bote sale a las 7:30. Temprano el mar suele estar más calmo.','','v'],
+  ['09:00','Buceo o snorkel en los corales','Actividad fuera de la isla, antes del check-in: vayan con el traje de baño puesto. Bloqueador biodegradable.','','i'],
+  ['13:00','Almuerzo en la isla','Pescado frito, arroz con coco y patacones frente al mar.','','m'],
+  ['14:00','Check-in en el bungalow','','','i'],
+  ['16:00','Clase de cocina','Confirma la hora con la isla.','','i'],
+  ['18:15','Atardecer en la isla','','','i'],
+  ['19:00','Noche frente al mar','Con luna nueva se ven muchas estrellas; con luna llena, la luna sale enorme sobre el mar.','','i']]},
+ {d:6,w:'Día',t:'Mañana en la isla y regreso',s:'Mar y sol hasta el mediodía; por la tarde, de vuelta a la ciudad.',a:[
+  ['08:00','Desayuno en la isla','Pregunta qué comidas incluye tu plan.','','m'],
+  ['09:00','Kayak, paddle board y playa','Mejor en la mañana, antes de que suba el viento.','','i'],
+  ['13:00','Almuerzo en la isla','','','m'],
+  ['15:00','Regreso en bote al Club Náutico','El viento levanta el mar por la tarde: puede moverse bastante. Toma la pastilla para el mareo media hora antes.','','v'],
+  ['16:30','Check-in en el hotel de la ciudad','Descansen: fue un día de sol y mar.','','v','taxi de unos 20 min desde el Club Náutico, en Manga, hasta Bocagrande'],
+  ['20:00','Cena en La Vitrola','Centro histórico. Un clásico de cocina cubana y colombiana con música en vivo, ambiente de La Habana vieja.','Reserva antes','m','taxi de 10–15 min desde Bocagrande']]},
+ {d:7,w:'Día',t:'Getsemaní, catamarán y despedida',s:'Último día completo en Cartagena.',a:[
+  ['08:00','Desayuno en el hotel','Incluido.','Incluido','m'],
+  ['10:00','Café y paseo por Getsemaní','Murales, sombrillas colgadas y la Calle de la Sierpe.','','','taxi de unos 15 min desde Bocagrande'],
+  ['11:00','Museo del Chocolate','Si quieren, hagan el taller «Bean to Bar» y prepárense su propia barra. Confirma la dirección al reservar (museodelchocolate.com.co).','','','taxi de 5–10 min: las guías dan dos direcciones, confírmala'],
+  ['12:30','Almuerzo en Buena Vida Marisquería','Centro histórico. Mariscos caribeños y una terraza con vista a los techos de la ciudad.','','m','taxi de 5–10 min'],
+  ['14:00','Descanso en el hotel','Descanso corto antes del catamarán. Si quieren regalos, cómprenlos en el centro antes de tomar el taxi.','','','taxi de 10–15 min hasta Bocagrande'],
+  ['15:45','Traslado al muelle y check-in del catamarán','Confirma el muelle con la empresa del catamarán.','','v','taxi de 10–15 min: salgan a las 15:30'],
+  ['16:30','Catamarán al atardecer por la bahía','El sol se pone hacia las 18:15. Lleva una chaqueta ligera: hay brisa fuerte en el agua.','El momento del día'],
+  ['20:00','Cena de despedida en Celele','Getsemaní, Calle del Espíritu Santo. Uno de los mejores de Latinoamérica, con cocina del Caribe colombiano. Pasa de almuerzo a cena: las guías solo mencionan turnos de noche. Confirma al reservar: +57 301 742 0389.','Reserva ya','m','taxi de 5 min desde el muelle']]}
+];
+const T=[
+ ['Reservas','Carmen y Celele se llenan: reserva con 3 o 4 semanas. También Alma, La Vitrola y el catamarán.'],
+ ['Corona Island','Confirma el muelle de salida, qué comidas incluye y si el hotel te guarda las maletas. Lleva efectivo para la tasa portuaria y pastillas para el mareo.'],
+ ['Calor de verdad','Unos 31 °C todo el día. Bloqueador, sombrero, agua y actividades al aire libre temprano.'],
+ ['Clima','De diciembre a marzo es época seca y con brisa: casi sin lluvia, aunque el mar a veces está picado en la lancha.'],
+ ['Documentos','Peruanos pueden entrar con pasaporte o DNI vigente. Revisa si Migración Colombia pide el formulario Check-MIG antes de volar.'],
+ ['Dinero y taxis','Lleva pesos colombianos en efectivo. Los taxis no usan taxímetro: acuerda el precio antes.'],
+ ['Cómo moverse','Los traslados suponen un hotel en Bocagrande: calcula 10 a 15 minutos de taxi por trayecto, y más en hora punta. Ya en el centro y Getsemaní, casi todo se hace a pie en 5 a 20 minutos.']
+];
+const K='lima-ctg-hecho';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const nav=document.getElementById('nav');
+nav.innerHTML=D.map(x=>`<a href="#dia-${x.d}">${x.w} <b>${x.d}</b></a>`).join('');
+document.getElementById('days').innerHTML=D.map((x,i)=>`<section class="day${x.b?' bday':''}" id="dia-${x.d}">
+ <div class="dh"><div class="date" style="background:${C[i]}">${x.w}<span>${x.d}</span></div><div><h2>${x.t}</h2><p>${x.s}</p>${x.w2?`<span class="where">${x.w2}</span>`:''}</div></div>
+ ${x.b?'<div class="ban"><b>Para celebrar</b>Compras en La Serrezuela, brindis al atardecer en una azotea, coche de caballos y cena en Carmen.</div>':''}
+ <ol>${x.a.map((a,j)=>{const id=x.d+'-'+j,on=S[id];return `<li class="${a[4]||''}${on?' done':''}"><span class="t">${a[0]}</span><span class="dot" style="background:${a[4]==='b'?'#d6246e':C[i]}"></span>
+ <div class="c"><h3>${a[1]}</h3><label><input type="checkbox" data-id="${id}" ${on?'checked':''} aria-label="Hecho: ${a[1]}"> Hecho</label>${a[2]?`<p>${a[2]}</p>`:''}${a[5]?`<span class="go">→ Cómo llegar: ${a[5]}</span>`:''}${a[3]?`<em>${a[3]}</em>`:''}</div></li>`}).join('')}</ol></section>`).join('');
+document.getElementById('tips').innerHTML=T.map(t=>`<div class="tip"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
+const total=D.reduce((n,x)=>n+x.a.length,0);
+const upd=()=>{const n=Object.values(S).filter(v=>v===true).length;document.getElementById('ptxt').textContent=`${n} de ${total} hechos`;document.getElementById('pbar').style.width=(n/total*100)+'%'};
+document.getElementById('days').addEventListener('change',e=>{const b=e.target;if(!b.dataset.id)return;S[b.dataset.id]=b.checked;b.closest('li').classList.toggle('done',b.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(er){}upd()});
+upd();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="mapa-datos.js"></script>
+<script src="mapa.js"></script>
+</body>
+</html>
