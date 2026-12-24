@@ -3,30 +3,35 @@
 const M=window.MAPA,$=s=>document.querySelector(s);
 /* parada: [lugar, hora, título, nota]. El modo de llegada y la ruta vienen de M.r[día]. */
 const V={
-1:['Día','Un día en Lima',[['lmira','13:00','Almuerzo en Miraflores','En el lugar que más les guste'],['lmal','15:00','Café y malecón','Larcomar; luego, cena temprana cerca']]],
-2:['Día','Llegada y primer paseo',[['hotel','09:30','Dejar maletas en el hotel','Bocagrande'],['epoca','10:15','Desayuno en Época Café','Centro histórico'],['angosto','11:30','Paseo por Getsemaní','Callejón Angosto y sus banderines'],['pepina','13:00','Almuerzo en La Cocina de Pepina','Getsemaní'],['hotel','15:00','Check-in y siesta','Bocagrande'],['torre','16:30','Torre del Reloj','Empieza el recorrido por el centro'],['aduana','16:50','Plaza de la Aduana','Junto a la Plaza de los Coches'],['psd','17:15','Plaza Santo Domingo','Con su iglesia'],['baluarte','17:50','Atardecer en la muralla','Baluarte de Santo Domingo'],['trinidad','19:30','Cena en la Plaza de la Trinidad','Getsemaní de noche'],['hotel','21:30','De vuelta al hotel','Bocagrande']]],
-3:['Día','Un día especial',[['hotel','08:30','Desayuno sin prisa','En el hotel'],['serrezuela','10:30','La Serrezuela y almuerzo','Compras; a las 13:00, Sabine Bistró'],['hotel','14:30','Siesta y arreglarse','Bocagrande'],['alyzia','17:15','Brindis en Alyzia Rooftop','Azotea del Hotel Movich'],['torre','18:45','Suben al coche de caballos','Junto a la Torre del Reloj'],['alma','20:00','Cena especial en Alma','El coche los deja en la puerta'],['hotel','22:30','Regreso al hotel','Queda en Bocagrande: mejor en taxi']]],
-4:['Día','Castillo y museos',[['hotel','08:00','Desayuno en el hotel','Incluido'],['castillo','09:00','Castillo San Felipe','Lleva agua y sombrero'],['zapatos','10:45','Las Botas Viejas','Foto detrás del Castillo'],['naval','11:15','Museo Naval del Caribe','Junto a San Pedro Claver'],['juan','13:00','Almuerzo en Juan del Mar','Plaza de San Diego'],['inq','15:00','Palacio de la Inquisición','Plaza de Bolívar'],['hotel','16:15','Descanso en el hotel','Bocagrande'],['hotel','20:00','Chiva rumbera','Recorrido de ejemplo por la ciudad']]],
-5:['Día','Rumbo a Corona Island',[['hotel','06:15','Taxi al muelle','Desayuno para llevar'],['bodeguita','07:00','Muelle','Confirma con la isla de cuál sale el bote'],['snorkel','09:00','Buceo o snorkel','Corales del Rosario, punto aproximado'],['corona','13:00','Corona Island','Almuerzo y noche en la isla, punto aproximado']]],
-6:['Día','De la isla a la ciudad',[['corona','08:00','Mañana en la isla','Kayak, playa y almuerzo'],['nautico','16:00','Club Náutico','El bote sale de la isla a las 15:00'],['hotel','16:30','Check-in en el hotel','Bocagrande'],['vitrola','20:00','Cena en La Vitrola','Centro histórico'],['hotel','22:00','De vuelta al hotel','Bocagrande']]],
-7:['Día','Getsemaní, catamarán y despedida',[['hotel','08:00','Desayuno en el hotel','Incluido'],['angosto','10:00','Café y paseo por Getsemaní','Murales y sombrillas'],['choco','11:00','Museo del Chocolate','Punto aproximado: confirma la dirección'],['buena','12:30','Almuerzo en Buena Vida','En el mapa figura en el Centro'],['hotel','14:00','Descanso en el hotel','Bocagrande'],['bodeguita','15:45','Check-in del catamarán','Muelle por confirmar'],['bodeguita','16:30','Catamarán por la bahía','Recorrido de ejemplo hasta el atardecer'],['cande','20:00','Cena de despedida en Candé','Música y danza en vivo, San Diego'],['hotel','22:30','Regreso al hotel','Bocagrande']]]};
-const MODO={walk:['A pie','#e0186c'],taxi:['Taxi','#7a2be0'],boat:['Lancha','#ffffff'],cat:['Catamarán','#ffffff'],plane:['Avión','#ffffff'],coche:['Coche de caballos','#e0186c'],chiva:['Chiva','#e0186c']};
-const ZLIMA=[['Miraflores',22,-42,3,130],['Barranco',31,-73,3,130],['San Isidro',12,-18,30,260],['Callao',-85,22,40,420],['Lima',18,38,40,420]],LIMA=1;
-
+17:['Mié','Un día en Lima',[['laero','11:25','Llegas a Lima','Aeropuerto Jorge Chávez'],['lmira','13:00','Almuerzo en Miraflores','En el lugar que más les guste'],['lmal','15:00','Café y malecón','Larcomar; luego, cena temprana cerca'],['laero','22:15','De vuelta al aeropuerto','Tu vuelo sale a la 01:50']]],
+18:['Jue','Llegada y primer paseo',[['lima','01:50','Vuelo desde Lima','Unos 2.500 km hacia el norte, 6 h 50 min. Duerme lo que puedas'],['air','08:40','Aeropuerto Rafael Núñez','Acuerda la tarifa del taxi antes de subir'],['hotel','09:30','Dejar maletas en el hotel','OZ Grand, Bocagrande'],['nia','10:15','Desayuno en Nía Bakery','Junto a la Plaza de los Coches'],['camellon','11:30','Camellón de los Mártires','Foto con la Torre del Reloj detrás'],['sierpe','11:50','Calle de la Sierpe','Foto con los murales grandes'],['trinidad','12:15','Plaza de la Trinidad','Foto en las gradas de la iglesia'],['sanjuan','12:35','Calle San Juan','Foto con los adornos colgantes'],['pepina','13:00','Almuerzo en La Cocina de Pepina','Getsemaní'],['hotel','15:00','Check-in y siesta','OZ Grand, Bocagrande'],['torre','16:30','Torre del Reloj','Foto desde afuera, con la torre completa'],['aduana','16:50','Plaza de la Aduana','Junto a la Plaza de los Coches'],['psd','17:25','Plaza Santo Domingo','Foto con la Gertrudis de Botero'],['baluarte','17:50','Atardecer en la muralla','Baluarte de Santo Domingo'],['trinidad','19:30','Cena en la Plaza de la Trinidad','Getsemaní de noche'],['hotel','21:30','De vuelta al hotel','OZ Grand, Bocagrande']]],
+19:['Vie','El cumpleaños de Anea',[['hotel','08:30','Desayuno sorpresa','En el hotel'],['serrezuela','10:30','Siete Infantes y La Serrezuela','Fotos con balcones; a las 13:00, Sabine Bistró'],['hotel','14:30','Siesta y arreglarse','OZ Grand, Bocagrande'],['alyzia','17:15','Brindis en Alyzia Rooftop','Azotea del Hotel Movich'],['torre','18:45','Suben al coche eléctrico','Junto a la Torre del Reloj'],['alma','20:00','Cena de cumpleaños en Alma','El coche los deja en la puerta'],['hotel','22:30','Regreso al hotel','Queda en Bocagrande: mejor en taxi']]],
+20:['Sáb','Castillo, balcones y catamarán',[['hotel','08:00','Desayuno en el hotel','Incluido'],['castillo','09:00','Castillo San Felipe','Lleva agua y sombrero'],['zapatos','10:45','Las Botas Viejas','Foto detrás del Castillo'],['choco','11:15','Museo del Chocolate','Frente al castillo, punto aproximado'],['juan','13:00','Almuerzo en Juan del Mar','Plaza de San Diego'],['bovedas','14:15','Las Bóvedas','Foto bajo los arcos; artesanías'],['hobo','14:35','Calle de la Cochera del Hobo','Foto con balcones y buganvillas'],['bodeguita','15:45','Check-in del catamarán','Muelle por confirmar'],['bodeguita','16:30','Catamarán por la bahía','Recorrido de ejemplo hasta el atardecer'],['cande','20:00','Cena en Candé','Música y danza en vivo, San Diego'],['hotel','22:15','Mochila para la isla','OZ Grand, Bocagrande']]],
+21:['Dom','Rumbo a Corona Island',[['hotel','06:15','Taxi al muelle','Desayuno para llevar'],['bodeguita','07:00','Muelle','Confirma con la isla de cuál sale el bote'],['snorkel','09:00','Buceo o snorkel','Corales del Rosario, punto aproximado'],['corona','13:00','Corona Island','Almuerzo y noche en la isla, punto aproximado']]],
+22:['Lun','Día completo en la isla',[['corona','08:00','Día completo en Corona Island','Kayak, playa, hamaca y atardecer. Segunda noche en la isla']]],
+23:['Mar','Regreso a la ciudad y despedida',[['corona','08:00','Última mañana en la isla','Playa y almuerzo'],['nautico','16:00','Club Náutico','El bote sale de la isla a las 15:00'],['hotel','16:30','Check-in en el hotel','OZ Grand, Bocagrande'],['vitrola','20:00','Cena de despedida en La Vitrola','Centro histórico'],['hotel','22:00','Maletas listas','OZ Grand, Bocagrande']]],
+24:['Mié','Regreso',[['hotel','06:00','Desayuno para llevar','OZ Grand, Bocagrande'],['air','06:30','Aeropuerto Rafael Núñez','Check-in del vuelo'],['bogota','09:20','Vuelo a Bogotá','AV8423. Unos 660 km hacia el sur']]]};
+const MODO={walk:['A pie','#e0186c'],taxi:['Taxi','#7a2be0'],boat:['Lancha','#ffffff'],cat:['Catamarán','#ffffff'],plane:['Avión','#ffffff'],coche:['Coche eléctrico','#e0186c'],chiva:['Chiva','#e0186c']};
+const ZLIMA=[['Miraflores',22,-42,3,130],['Barranco',31,-73,3,130],['San Isidro',12,-18,30,260],['Callao',-85,22,40,420],['Lima',18,38,40,420]],LIMA=17,CONTI=[['Perú',5,-46,18,400],['Ecuador',-11,-1.5,18,400],['Colombia',14,21,18,400],['Brasil',52,-25,18,400],['Venezuela',47,41,18,400],['Panamá',-22,46.5,18,400],['Chile',34,-108,18,400],['Bolivia',56,-78,18,400],['Océano Pacífico',-45,-30,18,400],['Mar Caribe',-3,75,18,400]];
+M.r[17]=M.lima.r;M.r[18].unshift(['plane',[]]);
+/* dos noches en Corona: el catamarán y Candé pasan al sábado y La Vitrola al martes */
+{const r=M.r,o22=r[22],o23=r[23],a=M.p.hobo,b=M.p.bodeguita;r[20]=[...r[20].slice(0,6),['taxi',[a[0],a[1],b[0],b[1]]],o23[7],o23[8],o23[9]];r[23]=o22;r[22]=[]}
 const ZONAS=[['Centro amurallado',-2.4,7.2,3,60],['Getsemaní',3.6,1.6,3,60],['Bocagrande',-9,-16,8,75],['Manga',12,-7,8,75],['Castillogrande',-3,-28,8,75],['La Popa',25,-.4,8,90],['Tierra Bomba',-20,-78,60,420],['Barú',-105,-215,120,900],['Islas del Rosario',-207,-262,20,900],['Cartagena',4,5,110,900]];
-const P={...M.p,...M.lima.p},LEJOS={};
-const dias=Object.keys(V).map(Number),lejanas=Object.keys(LEJOS).filter(l=>dias.some(d=>V[d][2].some(p=>p[0]===l))),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* lima y bogota viven en el mapa del continente (C), con sus coordenadas reales */
+const C=M.cont.p,P={...M.p,...M.lima.p,lima:C.lima,bogota:C.bogota},LEJOS={lima:'Lima',bogota:'Bogotá'};let conti=false;
+const escena=()=>conti?2:dia===LIMA?1:0,lugar=l=>conti?C[l]:LEJOS[l]?null:P[l];
+const dias=Object.keys(V).map(Number),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 $('#m-dias').innerHTML=dias.map(d=>`<button type="button" data-d="${d}" aria-pressed="false">${V[d][0]} ${d}</button>`).join('');
 const vista=$('#m-vista'),pinsEl=$('#m-pins'),svg=$('#m-lineas'),lista=$('#m-lista'),play=$('#m-play');
 let dia=0,paradas=[],tramos=[],pines=[],pos=0,k=0,u=0,fase='fin',espera=0,andando=false,hora=12,g3=null;
 
 /* ---------- escena ---------- */
-let R,E,E2,G1,G2,cam,mar,sol,amb,rutas=[],viaj={},okGL=false;
+let R,E,E2,G1,G2,G3,verEsc=-1,cam,mar,sol,amb,rutas=[],viaj={},okGL=false;
 const cT={x:0,z:0,r:40,th:-.5,ph:.95,y:0,pie:0},cG={...cT},mano={sig:true},vel={};
 /* resorte amortiguado: nunca salta de velocidad aunque cambie el destino */
 function resorte(k,de,a,T,dt){const w=2/T,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x),c=de-a,v=vel[k]||0,t=(v+w*c)*dt;vel[k]=(v-w*t)*e;return a+(c+t)*e}
-const radio=l=>LEJOS[l]?24:l==='air'||l==='laero'||l==='snorkel'?26:l==='corona'?13:8,sua=x=>x*x*(3-2*x);
+const radio=l=>LEJOS[l]?46:l==='air'||l==='laero'||l==='snorkel'?26:l==='corona'?13:8,sua=x=>x*x*(3-2*x);
 let visto='walk',apar=0,morro=0,pieH=120,lento=16,ratio=1,dtG=.016;
 const col=h=>new THREE.Color(h);
 function iniciar(){
@@ -42,7 +47,7 @@ function iniciar(){
     vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
     fragmentShader:'precision highp float;varying vec3 w;uniform vec3 c,f;uniform float n,l,t,s,m;float o(vec2 p){return smoothstep(.86,1.,sin(p.x*9.+sin(p.y*7.+t)*1.4+t)*sin(p.y*13.-t*.7+sin(p.x*5.)*1.2));}void main(){vec3 k=c+vec3(.10)*mix(o(w.xz/s),o(w.xz/s*.5),m);float d=distance(w,cameraPosition);gl_FragColor=vec4(mix(k,f,smoothstep(n,l,d)),1.);}'}));
   E.add(mar);
-  G1=new THREE.Group();G2=new THREE.Group();E.add(G1,G2);let G=G1;
+  G1=new THREE.Group();G2=new THREE.Group();G3=new THREE.Group();E.add(G1,G2,G3);let G=G1;
   const lam=(c,o)=>new THREE.MeshLambertMaterial({color:c,...o});
   const forma=a=>{const s=new THREE.Shape();for(let i=0;i<a.length;i+=2)i?s.lineTo(a[i],a[i+1]):s.moveTo(a[0],a[1]);return s};
   const arriba=lam('#c9d09a'),borde=lam('#f3e2b4');
@@ -84,17 +89,20 @@ function iniciar(){
   const tierra=(x,y)=>M.land.some(a=>{let r=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2)if((a[i+1]>y)!==(a[j+1]>y)&&x<(a[j]-a[i])*(y-a[i+1])/(a[j+1]-a[i+1])+a[i])r=!r;return r});
   for(let i=0;i<70;i++){const a=i*2.4,r=.9+az()*3.6;if(tierra(ix+Math.cos(a)*r,iy-Math.sin(a)*r*.6))palma(ix+Math.cos(a)*r,-iy+Math.sin(a)*r*.6,.6+az()*.5)}
   [[-12.6,-21],[-12.9,-19],[-12.2,-23.4],[-10.7,-13],[-5.8,4.2],[-4.9,6.3],[2.2,2.4],[2.7,2.1]].forEach(p=>palma(p[0],-p[1],.55));
-  /* pistas de las ciudades lejanas: ahí despega o aterriza el avión */
-  lejanas.forEach(l=>{const [x,y]=P[l],otra=P.air,g=en(l,cil(6.5,7,.12,'#d9c68f',0,-.1,0,40),cil(6.2,6.2,.02,'#a9c08a',0,.02,0,40),caja(9.6,.015,.9,'#6d7478',0,.04),caja(7.5,.006,.05,'#fff',0,.055),caja(2.2,.5,.8,'#f4f7f8',0,.04,-2),caja(2.4,.08,1,'#4fb3d9',0,.54,-2),caja(.22,1.2,.22,'#fff',1.7,.04,-2.1),caja(.42,.22,.42,'#2c3f4a',1.7,1.24,-2.1));
-    g.rotation.y=Math.atan2(otra[1]-y,otra[0]-x)});
   /* Lima */
   G=G2;const Q=M.lima,tl=lam('#cfc6a6'),bl=lam('#b79a72');
   Q.land.forEach(a=>{const m=new THREE.Mesh(new THREE.ExtrudeGeometry(forma(a),{depth:.08,bevelEnabled:false}),[tl,bl]);m.rotation.x=-Math.PI/2;G.add(m)});
+  const pq=lam('#8fb374');Q.parks.forEach(a=>{const m=new THREE.Mesh(new THREE.ShapeGeometry(forma(a)),pq);m.rotation.x=-Math.PI/2;m.position.y=.095;G.add(m)});
   cinta(Q.roads.map(a=>[a.slice(1),a[0]?.1:.035]),0,.1,0,'#f1e9cb');cinta(Q.runway.map(a=>[a,.24]),0,.105,0,'#6d7478');edificios(Q.b);
   en('lbar',caja(.5,.04,.12,'#8a5a34',0,.16),caja(.5,.05,.015,'#6b4226',0,.2,.055),caja(.5,.05,.015,'#6b4226',0,.2,-.055),caja(.05,.18,.14,'#c9603c',-.25),caja(.05,.18,.14,'#c9603c',.25));
   const fa=en('lfaro',cil(.09,.12,.2,'#fff'),cil(.085,.09,.14,'#2b5fb0',0,.2),cil(.08,.085,.14,'#fff',0,.34),cil(.075,.08,.14,'#2b5fb0',0,.48),cil(.05,.05,.1,'#f5c84a',0,.62),cil(0,.08,.08,'#c9502e',0,.72));fa.scale.setScalar(1.3);
-  en('laero',caja(1.8,.3,.8,'#f4f7f8',.2,0,-1),caja(2,.06,1,'#4fb3d9',.2,.3,-1),caja(.14,.8,.14,'#fff',1.7,0,-1.2),caja(.26,.14,.26,'#2c3f4a',1.7,.8,-1.2));
+  /* terminal nueva del Jorge Chávez, entre las dos pistas y paralela a ellas */
+  en('laero',caja(4,.35,1.1,'#f4f7f8',.2,0,-1),caja(4.3,.06,1.3,'#4fb3d9',.2,.35,-1),caja(.16,.95,.16,'#fff',3,0,-1.2),caja(.3,.16,.3,'#2c3f4a',3,.95,-1.2)).rotation.y=-1.117;
   for(let i=0;i<9;i++){const a=P.lmal,b=P.lfaro,f=i/8;palma(a[0]+(b[0]-a[0])*f+.25+az()*.2,-(a[1]+(b[1]-a[1])*f)-.2-az()*.2,.4)}
+  /* continente: países reales, para los vuelos */
+  G=G3;const pais=['#cdbf94','#e8a87a','#a9c08a'].map(c=>lam(c)),costa=lam('#f3e2b4');
+  M.cont.land.forEach(a=>{const f=forma(a.slice(1)),m=new THREE.Mesh(new THREE.ExtrudeGeometry(f,{depth:a[0]?.5:.3,bevelEnabled:false}),[pais[a[0]],costa]);m.rotation.x=-Math.PI/2;G.add(m)});
+  for(const l in C)G.add(cil(1.1,1.1,.1,'#ffffff',C[l][0],.5,-C[l][1],28),cil(.75,.75,.1,'#d6246e',C[l][0],.56,-C[l][1],28));
   /* vehículos: miran a +x y miden cerca de 1 */
   const V3=(n,...o)=>{const g=new THREE.Group();g.add(...o);g.visible=false;E2.add(g);viaj[n]=g;return g};
   const rueda=(x,z,r=.12)=>{const m=cil(r,r,.08,'#222');m.rotation.x=Math.PI/2;m.position.set(x,r,z);return m};
@@ -103,7 +111,7 @@ function iniciar(){
   const ruedas=(a,b,r)=>[rueda(a,b,r),rueda(a,-b,r),rueda(-a,b,r),rueda(-a,-b,r)];
   V3('taxi',caja(1.1,.24,.5,'#ffc61a',0,.1),caja(.58,.22,.44,'#2c3f4a',-.05,.34),caja(.6,.03,.46,'#ffc61a',-.05,.56),caja(.2,.09,.12,'#fff',-.05,.59),...ruedas(.34,.24));
   V3('chiva',caja(1.4,.16,.56,'#d6246e',0,.14),caja(1.2,.14,.56,'#f5b915',-.08,.3),caja(1.1,.24,.5,'#5b2a12',-.12,.44),caja(1.3,.07,.62,'#1d9d6c',-.08,.68),caja(.8,.14,.4,'#4fb3d9',-.2,.75),...ruedas(.42,.27,.14));
-  V3('coche',caja(.62,.2,.44,'#7a2340',-.25,.26),caja(.1,.3,.44,'#7a2340',-.52,.4),caja(.5,.03,.5,'#f5e6c8',-.32,.8),caja(.42,.2,.17,'#8a5a34',.5,.3),caja(.1,.3,.12,'#8a5a34',.72,.42),caja(.2,.1,.1,'#8a5a34',.8,.66),...[[.36,.06],[.36,-.06],[.64,.06],[.64,-.06]].map(p=>caja(.05,.3,.05,'#5f3c20',p[0],0,p[1])),...ruedas(.18,.26,.18).slice(2),rueda(-.02,.26,.15),rueda(-.02,-.26,.15));
+  V3('coche',caja(.62,.2,.44,'#7a2340',-.25,.26),caja(.1,.3,.44,'#7a2340',-.52,.4),caja(.5,.03,.5,'#f5e6c8',-.32,.8),caja(.34,.16,.44,'#7a2340',.22,.22),caja(.05,.3,.05,'#d9b25a',.36,.3),caja(.08,.08,.08,'#ffe9a8',.4,.4),...ruedas(.18,.26,.18).slice(2),rueda(.28,.26,.13),rueda(.28,-.26,.13));
   const casco=(c,l,a)=>{const s=new THREE.Shape();s.moveTo(-l/2,-a);s.lineTo(l*.2,-a);s.quadraticCurveTo(l*.45,-a*.7,l*.58,0);s.quadraticCurveTo(l*.45,a*.7,l*.2,a);s.lineTo(-l/2,a);const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.2,bevelEnabled:false}),lam(c));m.rotation.x=-Math.PI/2;return m};
   V3('boat',casco('#fff',1.2,.24),caja(.5,.03,.42,'#d6246e',-.12,.52),...[[-.33,.18],[-.33,-.18],[.1,.18],[.1,-.18]].map(p=>caja(.03,.34,.03,'#ddd',p[0],.19,p[1])),caja(.14,.26,.2,'#333',-.64,.06));
   const h1=casco('#fff',1.3,.09),h2=casco('#fff',1.3,.09);h1.position.z=.27;h2.position.z=-.27;
@@ -112,17 +120,17 @@ function iniciar(){
   const fus=cil(.1,.1,1.1,'#fff');fus.rotation.z=Math.PI/2;fus.position.set(0,.3,0);const nar=new THREE.Mesh(new THREE.SphereGeometry(.1,14,10),lam('#fff'));nar.scale.x=1.8;nar.position.set(.55,.3,0);
   V3('plane',fus,nar,caja(.24,.025,1.3,'#e3e9ec',.02,.27),caja(.14,.02,.46,'#e3e9ec',-.48,.34),caja(.18,.3,.03,'#d6246e',-.48,.36));
   viaj.plane.add(...[[.34,0],[-.1,.14],[-.1,-.14]].map(p=>rueda(p[0],p[1],.07)));
-  fundir(G1);fundir(G2);okGL=true;medir();
+  fundir(G1);fundir(G2);fundir(G3);R.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());R.domElement.addEventListener('webglcontextrestored',()=>{medir();pedir()});okGL=true;medir();
 }
 /* une todas las piezas fijas en una o dos mallas: muchas menos órdenes de dibujo */
 function fundir(G){
   G.updateMatrixWorld(true);const cub=[[],[]];
   G.traverse(m=>{if(!m.isMesh)return;const ms=[].concat(m.material),g=m.geometry.index?m.geometry.toNonIndexed():m.geometry;g.applyMatrix4(m.matrixWorld);cub[ms[0].side===THREE.DoubleSide?1:0].push([g,ms])});
   while(G.children.length)G.remove(G.children[0]);
-  cub.forEach((l,k)=>{if(!l.length)return;const n=l.reduce((a,q)=>a+q[0].attributes.position.count,0),p=new Float32Array(n*3),o=new Float32Array(n*3),c=new Uint8Array(n*3);let i=0;
+  cub.forEach((l,k)=>{if(!l.length)return;const n=l.reduce((a,q)=>a+q[0].attributes.position.count,0),p=new Float32Array(n*3),o=new Float32Array(n*3),c=new Uint8Array(n*4).fill(255);let i=0;
     l.forEach(([g,ms])=>{const A=g.attributes,N=A.position.count,gr=ms.length>1?g.groups:[{start:0,count:N,materialIndex:0}];p.set(A.position.array.subarray(0,N*3),i*3);o.set(A.normal.array.subarray(0,N*3),i*3);
-      gr.forEach(q=>{const mt=ms[q.materialIndex],m=mt.color;for(let j=q.start;j<Math.min(N,q.start+q.count);j++){const v=mt.vertexColors?A.color.array:null,t=(i+j)*3;c[t]=255*(v?v[j*3]:m.r);c[t+1]=255*(v?v[j*3+1]:m.g);c[t+2]=255*(v?v[j*3+2]:m.b)}});i+=N;g.dispose()});
-    const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(p,3));b.setAttribute('normal',new THREE.BufferAttribute(o,3));b.setAttribute('color',new THREE.BufferAttribute(c,3,true));
+      gr.forEach(q=>{const mt=ms[q.materialIndex],m=mt.color;for(let j=q.start;j<Math.min(N,q.start+q.count);j++){const v=mt.vertexColors?A.color.array:null,t=(i+j)*4;c[t]=255*(v?v[j*3]:m.r);c[t+1]=255*(v?v[j*3+1]:m.g);c[t+2]=255*(v?v[j*3+2]:m.b)}});i+=N;g.dispose()});
+    const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(p,3));b.setAttribute('normal',new THREE.BufferAttribute(o,3));b.setAttribute('color',new THREE.BufferAttribute(c,4,true));
     G.add(new THREE.Mesh(b,new THREE.MeshLambertMaterial({vertexColors:true,side:k?THREE.DoubleSide:THREE.FrontSide})))});
 }
 /* cinta de ruta: ancho constante en pantalla y avance pintado en el shader */
@@ -137,9 +145,9 @@ function ruta(pts,c){
     fragmentShader:'precision highp float;varying float L;uniform float a,w;uniform vec3 c;void main(){if(L<=a)gl_FragColor=vec4(c,1.);else{gl_FragColor=vec4(mix(c,vec3(1.),.15),mod(L,w*6.)>w*4.2?.0:.85);}}'}));
   m.frustumCulled=false;E2.add(m);return m;
 }
-const v3=(l)=>new THREE.Vector3(P[l][0],.12,-P[l][1]);
+const v3=l=>new THREE.Vector3(P[l][0],LEJOS[l]?.66:.12,-P[l][1]);
 function puntos(t,a,b){
-  if(t[0]==='plane'){const A=v3(a),B=v3(b),r=[];const S=x=>{x=Math.min(1,Math.max(0,x));return x*x*x*(x*(6*x-15)+10)};for(let i=0;i<=160;i++){const s=i/160,p=A.clone().lerp(B,s);p.y=.12+20*S((s-.03)/.4)*S((.97-s)/.4);r.push(p)}return r}
+  if(t[0]==='plane'){const [A,B]=[a,b].map(l=>new THREE.Vector3(C[l][0],.66,-C[l][1])),r=[],alt=Math.min(14,A.distanceTo(B)*.13);const S=x=>{x=Math.min(1,Math.max(0,x));return x*x*x*(x*(6*x-15)+10)};for(let i=0;i<=160;i++){const s=i/160,p=A.clone().lerp(B,s);p.y=.66+alt*S((s-.03)/.4)*S((.97-s)/.4);r.push(p)}return r}
   const r=[];for(let i=0;i<t[1].length;i+=2)r.push(new THREE.Vector3(t[1][i],.12,-t[1][i+1]));
   if(t[0]==='boat'||t[0]==='cat')return new THREE.CatmullRomCurve3(r,false,'centripetal').getPoints(r.length*8);
   return r;
@@ -159,14 +167,13 @@ function elegir(d,auto){
   pines=Object.keys(g).map(l=>{const b=document.createElement('button');b.type='button';b.className='m-pin';b.textContent=g[l].map(i=>i+1).join(' · ');b.setAttribute('aria-label',paradas[g[l][0]][2]);b.onclick=()=>{const s=g[l].find(i=>i>pos);ir(s===undefined?g[l][0]:s)};pinsEl.append(b);
     const n=document.createElementNS('http://www.w3.org/2000/svg','line');n.setAttribute('stroke','#fff');n.setAttribute('stroke-width','2');svg.append(n);return{l,is:g[l],b,n,an:b.offsetWidth}});
   if(okGL){rutas.forEach(r=>{E2.remove(r.m);r.m.geometry.dispose();r.m.material.dispose()});
-    rutas=M.r[d].map((t,i)=>{const p=puntos(t,paradas[i][0],paradas[i+1][0]),L=[0];for(let j=1;j<p.length;j++)L.push(L[j-1]+p[j].distanceTo(p[j-1]));return{p,L,tot:L[L.length-1],modo:t[0],m:ruta(p,MODO[t[0]][1])}})}
-  let corte=false;if(okGL){corte=G2.visible!==(d===LIMA);G1.visible=d!==LIMA;G2.visible=d===LIMA}
+    rutas=M.r[d].map((t,i)=>{const p=puntos(t,paradas[i][0],paradas[i+1][0]),L=[0];for(let j=1;j<p.length;j++)L.push(L[j-1]+p[j].distanceTo(p[j-1]));return{p,L,tot:L[L.length-1],modo:t[0],m:ruta(p,MODO[t[0]][1])}});verEsc=verEsc<0?-1:9}
   pos=k=0;u=0;fase='fin';if(!quieto)apar=0;marcar();general();parar();if(auto)tocar();
-  if(corte){Object.assign(cT,{x:cG.x,z:cG.z,r:cG.r*1.35,th:cG.th,ph:cG.ph});for(const n in vel)vel[n]=0;if(!quieto&&R.domElement.animate)R.domElement.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'})}
 }
 function general(){
-  let a=1e9,b=-1e9,c=1e9,d=-1e9;(okGL?rutas.filter(r=>r.modo!=='plane').flatMap(r=>r.p):[]).forEach(p=>{a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.z);d=Math.max(d,p.z)});if(a>b)return;
-  const as=vista.clientWidth/vista.clientHeight,ex=Math.max((b-a)/Math.min(1.5,as),(d-c)*.95,5);
+  conti=!!LEJOS[paradas[pos][0]];
+  let a=1e9,b=-1e9,c=1e9,d=-1e9;(okGL?rutas.filter(r=>(r.modo==='plane')===conti).flatMap(r=>r.p):[]).forEach(p=>{a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.z);d=Math.max(d,p.z)});if(a>b)return;
+  const as=vista.clientWidth/vista.clientHeight||1,ex=Math.max((b-a)/Math.min(1.5,as),(d-c)*.95,5);
   Object.assign(cG,{x:(a+b)/2,z:(c+d)/2+ex*.1,r:ex*1.8,ph:.8,th:0});mano.sig=false;cT.th-=Math.round(cT.th/(2*Math.PI))*2*Math.PI;pedir();
 }
 function marcar(){
@@ -175,12 +182,12 @@ function marcar(){
   if(!quieto&&$('.m-ahora').animate)$('.m-ahora').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});
   pines.forEach(q=>q.b.classList.toggle('on',q.is.includes(pos)));hora=+p[1].slice(0,2)+(+p[1].slice(3))/60;pedir();
 }
-function acercar(){const l=paradas[pos][0],p=P[l];Object.assign(cG,{x:p[0],z:-p[1],r:radio(l),ph:.95});mano.sig=true;pedir()}
+function acercar(){const l=paradas[pos][0],p=P[l];conti=!!LEJOS[l];Object.assign(cG,{x:p[0],z:-p[1],r:radio(l),ph:.95});mano.sig=true;pedir()}
 function ir(i){parar();if(i!==pos&&!quieto)apar=0;pos=k=i;u=0;fase='fin';marcar();acercar()}
 function tocar(){if(pos>=paradas.length-1){pos=k=0;marcar()}k=pos;u=0;fase='pausa';espera=quieto?2:1.1;andando=true;acercar();boton()}
 function parar(){andando=false;boton()}
-function boton(){play.textContent=andando?'Pausar':fase==='meta'?(dia<7?'Siguiente día':'Repetir'):u>0?'Seguir':'Ver recorrido'}
-play.onclick=()=>{if(andando)return parar();if(fase==='meta')return elegir(dia<7?dia+1:1,true);if(u>0){andando=true;mano.sig=true;boton();pedir()}else tocar()};
+function boton(){play.textContent=andando?'Pausar':fase==='meta'?(dia<24?'Siguiente día':'Repetir'):u>0?'Seguir':'Ver recorrido'}
+play.onclick=()=>{if(andando)return parar();if(fase==='meta')return elegir(dia<24?dia+1:17,true);if(u>0){andando=true;mano.sig=true;boton();pedir()}else tocar()};
 $('#m-ant').onclick=()=>ir(Math.max(0,pos-1));$('#m-sig').onclick=()=>ir(Math.min(paradas.length-1,pos+1));
 $('#m-dias').onclick=e=>{const b=e.target.closest('button');if(b)elegir(+b.dataset.d)};
 lista.onclick=e=>{const b=e.target.closest('button');if(b)ir(+b.dataset.i)};
@@ -201,7 +208,7 @@ vista.addEventListener('contextmenu',e=>e.preventDefault());
 vista.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(Math.exp(e.deltaY*.008))}},{passive:false});
 
 /* ---------- luz según la hora ---------- */
-const LUZ=[[0,'#0d2a4a','#16314f','#8fa8e0',.35,.42],[5.6,'#14406a','#2b4a70','#9fb0e0',.4,.45],[7,'#1f9aa6','#ffe3c0','#ffe2b8',.66,.52],[10,'#1493a0','#bfe8ee','#fff8ea',.6,.54],[16,'#1493a0','#c6e8ea','#fff0d2',.64,.52],[17.8,'#1f7f95','#ffb27a','#ffb070',.85,.5],[19,'#17456e','#6a5486','#b7a0e8',.45,.46],[20.5,'#0d2a4a','#16314f','#8fa8e0',.35,.44],[24,'#0d2a4a','#16314f','#8fa8e0',.35,.42]];
+const LUZ=[[0,'#2f7fa8','#7fb0cf','#dbe6ff',.55,.6],[5.6,'#2f86a8','#a9c3d6','#e0e4ff',.56,.6],[7,'#1f9aa6','#ffe3c0','#ffe9c8',.66,.56],[10,'#1493a0','#bfe8ee','#fff8ea',.6,.54],[16,'#1493a0','#c6e8ea','#fff0d2',.64,.54],[17.8,'#2389a0','#ffc08f','#ffc48f',.8,.56],[19,'#2f7aa6','#a894c0','#e0d2ff',.6,.58],[20.5,'#2f7fa8','#7fb0cf','#dbe6ff',.55,.6],[24,'#2f7fa8','#7fb0cf','#dbe6ff',.55,.6]];
 let hV=12;
 function luz(h){let i=1;while(LUZ[i][0]<h&&i<LUZ.length-1)i++;const a=LUZ[i-1],b=LUZ[i],f=(h-a[0])/(b[0]-a[0]),m=n=>col(a[n]).lerp(col(b[n]),f);
   mar.material.uniforms.c.value=m(1);const c=m(2);E.fog.color.copy(c);mar.material.uniforms.f.value=c;R.setClearColor(c);sol.color=m(3);sol.intensity=a[4]+(b[4]-a[4])*f;amb.intensity=a[5]+(b[5]-a[5])*f;amb.color=m(3).lerp(col('#fff'),.5);
@@ -210,23 +217,30 @@ function luz(h){let i=1;while(LUZ[i][0]<h&&i<LUZ.length-1)i++;const a=LUZ[i-1],b
 /* ---------- cuadro ---------- */
 let W=0,H=0,marco=0,ant=0,visible=true,rumbo=0;
 document.fonts&&document.fonts.ready.then(()=>{anZ.length=0;pines.forEach(p=>p.an=p.b.offsetWidth);pedir()});
-function medir(){pieH=$('.m-pie').offsetHeight;W=vista.clientWidth;H=vista.clientHeight;if(!W)return;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();pedir()}
+function medir(){pieH=$('.m-pie').offsetHeight;W=vista.clientWidth;H=vista.clientHeight;if(!W||!H)return;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();pedir()}
 function pedir(){if(okGL&&!marco&&visible)marco=requestAnimationFrame(cuadro)}
 const q=()=>new THREE.Vector3();
 function cuadro(t){
   marco=0;const real=t-ant,dt=dtG=Math.min(.08,Math.max(.001,real/1000||.016));ant=t;
   if(real<120){lento+=(real-lento)*.04;if(lento>23&&ratio>1){ratio=Math.max(1,ratio-.25);lento=16;R.setPixelRatio(ratio)}}
+  if(!W||!H){medir();if(!W||!H){setTimeout(pedir,300);return}}
   let modo='walk',donde,sube=0;
   if(andando){
-    if(fase==='pausa'){espera-=dt;if(espera<=0){if(k>=rutas.length){fase='meta';andando=false;boton();LEJOS[paradas[pos][0]]?acercar():general()}else{fase='va';u=0}}}
+    if(fase==='pausa'){espera-=dt;if(espera<=0){if(k>=rutas.length){fase='meta';andando=false;boton();LEJOS[paradas[pos][0]]?acercar():general()}else{fase='va';u=0;conti=rutas[k].modo==='plane'}}}
     else if(fase==='va'){const T=rutas[k],s=quieto?1:dt/Math.min(9,Math.max(2.2,1.4+Math.sqrt(T.tot)*.55));u=Math.min(1,u+s);
       if(u>=1){k++;pos=k;u=0;fase='pausa';espera=k>=rutas.length?1.6:quieto?2.4:1.7;marcar();acercar()}}
   }
   if(fase==='va'){const T=rutas[k],e=u*u*(3-2*u),[p,i]=en(T,e*T.tot);donde=p;modo=T.modo;const d=T.p[Math.min(T.p.length-1,i+0)].clone().sub(T.p[i-1]);const r=Math.atan2(-d.z,d.x);sube=Math.atan2(d.y,Math.hypot(d.x,d.z))*.8;let dr=((r-rumbo+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;rumbo+=dr*Math.min(1,dt*9);
     if(mano.sig){cG.x=p.x;cG.z=p.z;const m=Math.sin(Math.PI*Math.min(1,Math.max(0,e)));const r0=radio(paradas[k][0]),r1=radio(paradas[k+1][0]),base=Math.min(150,Math.max(7,T.tot*(T.modo==='plane'?.55:.5)));cG.r=r0+(r1-r0)*e+Math.max(0,base-Math.max(r0,r1))*m;cG.ph=.88}}
   else{const l=paradas[pos][0];donde=v3(l);modo=LEJOS[l]?'plane':l==='snorkel'||l==='bodeguita'?'boat':'walk'}
+  /* cambio de mapa (ciudad, Lima o continente): corte con fundido, sin volar entre mapas */
+  const es=escena();if(es!==verEsc){const pri=verEsc<0;verEsc=es;[G1,G2,G3].forEach((g,i)=>g.visible=i===es);rutas.forEach(r=>r.m.visible=(r.modo==='plane')===conti);
+    if(conti){const v=rutas.find(r=>r.modo==='plane');if(v)rumbo=Math.atan2(v.p[0].z-v.p[v.p.length-1].z,v.p[v.p.length-1].x-v.p[0].x)}
+    Object.assign(cT,{x:cG.x,z:cG.z,r:cG.r*1.3,th:cG.th,ph:cG.ph,y:0});for(const n in vel)vel[n]=0;pines.forEach(p=>p.ox=undefined);
+    if(!pri&&!quieto&&R.domElement.animate)R.domElement.animate([{opacity:.35},{opacity:1}],{duration:450,easing:'ease-out'})}
   let mov=0;const T=dedos.size?.09:fase==='va'?.3:.5;
   for(const n of['x','z','r','th','ph']){if(quieto){cT[n]=cG[n];continue}const g=n==='r',d=g?Math.log(cG.r/cT.r):cG[n]-cT[n];cT[n]=g?Math.exp(resorte(n,Math.log(cT.r),Math.log(cG.r),T,dt)):resorte(n,cT[n],cG[n],T,dt);mov+=Math.abs(d)/(n==='x'||n==='z'?cT.r:1)}
+  for(const n in cT)if(!isFinite(cT[n])){if(!isFinite(cG[n]))cG[n]={x:0,z:0,r:40,th:0,ph:.9}[n]||0;cT[n]=n==='pie'?pieH:cG[n]||0;vel[n]=0}
   const yG=mano.sig?donde.y*.75:0;cT.y=quieto?yG:resorte('y',cT.y,yG,.35,dt);cT.pie=quieto||!cT.pie?pieH:resorte('pie',cT.pie,pieH,.3,dt);
   hV+=(hora-hV)*(quieto?1:1-Math.exp(-dt*2));mov+=Math.abs(hora-hV)*.05;luz(hV);
   const sp=Math.sin(cT.ph),cp=Math.cos(cT.ph),alto=cT.y;
@@ -240,23 +254,23 @@ function cuadro(t){
   pines3();
   if((andando||mov>.002||(!quieto&&visible))&&!document.hidden)pedir();
 }
-ZLIMA.forEach(z=>{z[5]=1;ZONAS.push(z)});lejanas.forEach(l=>ZONAS.push([LEJOS[l],P[l][0],P[l][1]+4,14,420,0,l]));
+ZLIMA.forEach(z=>{z[5]=1;ZONAS.push(z)});CONTI.forEach(z=>{z[5]=2;ZONAS.push(z)});
 const zEl=ZONAS.map(z=>{const s=document.createElement('span');s.className='m-zona';s.textContent=z[0];pinsEl.append(s);return s}),anZ=[];
 function pines3(){
   const pr=(x,y,z)=>{const p=new THREE.Vector3(x,y,z).project(cam);return[(p.x+1)/2*W,(1-p.y)/2*H,p.z<1]};
-  const pie=pieH+24,sig=quieto?1:1-Math.exp(-dtG*10),L=pines.map(p=>{const v=v3(p.l),a=pr(v.x,v.y,v.z),an=p.an;return{p,ax:a[0],ay:a[1],x:a[0],y:a[1]-(p.is.includes(pos)&&fase!=='va'?H*.13+12:38),an,v:a[2]&&a[0]>-10&&a[0]<W+10&&a[1]>-10&&a[1]<H-pie+30}}).filter(o=>{if(o.p.v!==o.v){o.p.v=o.v;o.p.b.classList.toggle('fuera',!o.v);o.p.n.style.opacity=o.v?1:0;if(o.v)o.p.ox=undefined}return o.v});
+  const pie=pieH+24,sig=quieto?1:1-Math.exp(-dtG*10),L=pines.map(p=>{const g=lugar(p.l),a=g?pr(g[0],conti?.66:.12,-g[1]):[-1e4,0,false],an=p.an;return{p,ax:a[0],ay:a[1],x:a[0],y:a[1]-(p.is.includes(pos)&&fase!=='va'?H*.13+12:38),an,v:a[2]&&a[0]>-10&&a[0]<W+10&&a[1]>-10&&a[1]<H-pie+30}}).filter(o=>{if(o.p.v!==o.v){o.p.v=o.v;o.p.b.classList.toggle('fuera',!o.v);o.p.n.style.opacity=o.v?1:0;if(o.v)o.p.ox=undefined}return o.v});
   L.sort((a,b)=>a.ax-b.ax||a.ay-b.ay);
   const topes=o=>{const d=o.y<186?W-64:W-4;o.x=Math.min(d-o.an/2,Math.max(o.an/2+4,o.x));o.y=Math.min(H-pie-6,Math.max(20,o.y))};
   for(let n=0;n<40;n++){L.forEach(topes);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],ox=(a.an+b.an)/2+4-Math.abs(b.x-a.x),oy=34-Math.abs(b.y-a.y);if(ox>0&&oy>0){if(ox<oy*1.4){const s=(b.x>=a.x?1:-1)*ox/2;a.x-=s;b.x+=s}else{const s=(b.y>=a.y?1:-1)*oy/2;a.y-=s;b.y+=s}}}}
   L.forEach(o=>{topes(o);const p=o.p,x=o.x-o.ax,y=o.y-o.ay;if(p.ox===undefined){p.ox=x;p.oy=y}p.ox+=(x-p.ox)*sig;p.oy+=(y-p.oy)*sig;o.x=o.ax+p.ox;o.y=o.ay+p.oy;o.p.b.style.transform=`translate(${(o.x-o.an/2).toFixed(1)}px,${(o.y-15).toFixed(1)}px)`;const n=o.p.n;n.setAttribute('x1',o.x);n.setAttribute('y1',o.y+13);n.setAttribute('x2',o.ax);n.setAttribute('y2',o.ay)});
-  ZONAS.forEach((z,i)=>{const a=pr(z[1],.3,-z[2]),s=zEl[i],an=anZ[i]||(anZ[i]=s.offsetWidth),ok=(!z[6]||paradas.some(p=>p[0]===z[6]))&&!!z[5]===(dia===LIMA)&&cT.r>z[3]&&cT.r<z[4]&&a[2]&&a[0]>an/2&&a[0]<W-an/2&&a[1]>10&&a[1]<H-pie&&!L.some(o=>Math.abs(o.x-a[0])<(an+o.an)/2+2&&Math.abs(o.y-a[1])<26);s.style.opacity=ok?1:0;s.style.transform=`translate(${(a[0]-an/2).toFixed(1)}px,${(a[1]-11).toFixed(1)}px)`});
+  ZONAS.forEach((z,i)=>{const a=pr(z[1],.3,-z[2]),s=zEl[i],an=anZ[i]||(anZ[i]=s.offsetWidth),ok=(z[5]||0)===verEsc&&cT.r>z[3]&&cT.r<z[4]&&a[2]&&a[0]>an/2&&a[0]<W-an/2&&a[1]>10&&a[1]<H-pie&&!L.some(o=>Math.abs(o.x-a[0])<(an+o.an)/2+2&&Math.abs(o.y-a[1])<26);s.style.opacity=ok?1:0;s.style.transform=`translate(${(a[0]-an/2).toFixed(1)}px,${(a[1]-11).toFixed(1)}px)`});
 }
 try{iniciar()}catch(e){console.error(e);const a=document.createElement('p');a.style.cssText='padding:20px;font-weight:700';a.textContent='Este navegador no pudo abrir el mapa 3D. La lista de paradas funciona igual.';vista.prepend(a)}
 if(okGL){const rz=new ResizeObserver(()=>{medir();if(!mano.sig&&!andando)general()});rz.observe(vista);new ResizeObserver(()=>{pieH=$('.m-pie').offsetHeight;pedir()}).observe($('.m-pie'));
   const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;pedir()});io.observe(vista);document.addEventListener('visibilitychange',pedir)}
 /* botón en cada día de la línea de tiempo */
 dias.forEach(d=>{const s=$('#dia-'+d+' .dh > div:last-child');if(!s)return;const b=document.createElement('button');b.type='button';b.className='ver3d';b.textContent='Ver este día en el mapa';b.onclick=()=>{$('#m-dias').scrollIntoView({behavior:quieto?'auto':'smooth'});elegir(d,true)};s.append(document.createElement('br'),b)});
-const dh=2;
+const hoy=new Date(),dh=hoy.getFullYear()===2027&&hoy.getMonth()===1&&V[hoy.getDate()]?hoy.getDate():18;
 elegir(dh);Object.assign(cT,cG,{r:cG.r*1.5});
 window.__mapa={elegir,ir,tocar,estado:()=>({dia,pos,k,u,fase,andando,...cT,y:cT.y,visto,ratio,avion:okGL?+viaj.plane.position.y.toFixed(2):0})};
 }
