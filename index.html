@@ -5,61 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>Cartagena del 17 al 24 de febrero</title>
-<meta name="claude:search" content="Itinerario de viaje de una semana en febrero por Cartagena de Indias, Colombia, mostrado como una línea de tiempo día por día con horarios, vuelos, desayunos y almuerzos. Incluye la ciudad amurallada, Getsemaní, el Castillo San Felipe, un día de cumpleaños especial en la ciudad, dos noches en una isla del Caribe y un catamarán al atardecer. Tiene un mapa 3D animado que recorre las paradas de cada día por calles y mar, con videos cortos de los lugares. Ilustración de fachadas coloniales de colores y casillas para marcar lo visitado.">
+<meta name="claude:search" content="Itinerario de viaje de una semana en febrero por Cartagena de Indias, Colombia, con un sobre sorpresa que se abre al entrar, portada de video, cuenta regresiva y una línea de tiempo día por día con horarios, comidas y cómo llegar. Incluye un día de cumpleaños con pastel de velas para soplar y una tarjeta para raspar, dos noches en una isla del Caribe y un mapa 3D animado con videos cortos de cada lugar. Colores del Caribe: turquesa profundo, buganvillas y dorado de atardecer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fffdf7;--ink:#1c1a17;--soft:#5b564d;--sea:#0a8f95;--sun:#f5b915;--bug:#d6246e;--card:#fff;--line:#eadfc8;--meal:#fff4d1;--isl:#e3f6f6;--bd:#fde4ee}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f2230;--ink:#f3efe6;--soft:#b9c4cc;--sea:#0b6f78;--bug:#ff5c9c;--card:#16303f;--line:#24485b;--meal:#2b3326;--isl:#123d47;--bd:#3d1f33}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f2230;--ink:#f3efe6;--soft:#b9c4cc;--sea:#0b6f78;--bug:#ff5c9c;--card:#16303f;--line:#24485b;--meal:#2b3326;--isl:#123d47;--bd:#3d1f33}
+:root{color-scheme:light dark;
+ --bg:light-dark(#fffaf2,#04252b);--ink:light-dark(#10292d,#f4eee3);--soft:light-dark(#4d5f61,#b4c7c8);
+ --sea:#05434b;--deep:#032a30;--gold:#f2b33d;--bug:#e6197a;--sand:#f6d9a0;
+ --card:light-dark(#fff,#0a363d);--line:light-dark(#eadcc4,#16505a);--meal:light-dark(#fff1cf,#2d3a2a);--isl:light-dark(#dff5f3,#0c4a50);--bd:light-dark(#ffe1ee,#43173a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",-apple-system,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img,video{max-width:100%}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 
-header{background:var(--sea);color:#fff;overflow:hidden;padding-top:env(safe-area-inset-top)}
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end;padding-top:48px}
-header h1{font-size:clamp(36px,6.2vw,72px);margin-bottom:14px}
-header p{font-size:19px;max-width:30em;margin:0 0 18px}
-.pill{display:inline-block;background:var(--sun);color:#1c1a17;font-weight:800;padding:8px 16px;border-radius:99px;margin-bottom:40px}
-header svg{display:block;width:100%;height:auto}
-@media(max-width:820px){header .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}.pill{margin-bottom:8px}header p{font-size:17px}}
+/* ---------- sobre de bienvenida ---------- */
+#sobre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 90% at 50% 20%,#0a5b64,var(--deep));color:#fff;transition:opacity .9s,visibility .9s}
+#sobre.fuera{opacity:0;visibility:hidden}
+.sb{display:grid;justify-items:center;gap:22px;text-align:center}
+.sb p{margin:0;font-size:18px;color:#cde7e6}
+.env{position:relative;width:min(86vw,440px);aspect-ratio:1.55;border:0;padding:0;background:none;perspective:900px}
+.env .cuerpo{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#fbecd0,#eccf98);box-shadow:0 30px 60px #0008}
+.env .carta{position:absolute;left:6%;right:6%;top:8%;height:84%;border-radius:6px;background:#fffdf8;color:#10292d;padding:7% 8%;text-align:left;display:grid;align-content:start;gap:6px}
+.env .carta b{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(20px,5vw,28px);line-height:1.1}
+.env .carta span{font-size:clamp(13px,3.3vw,15px);color:#4d5f61}
+.env .frente{position:absolute;inset:0;border-radius:10px;background:linear-gradient(200deg,#f6dfb3,#e9c483);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%)}
+.env .tapa{position:absolute;left:0;right:0;top:0;height:64%;background:linear-gradient(#f1d49e,#e2bb78);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s cubic-bezier(.5,0,.3,1),z-index 0s .35s;z-index:3;border-radius:10px 10px 0 0}
+.env .sello{position:absolute;left:50%;top:64%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff4f9c,#b40d5c);color:#fff;display:grid;place-content:center;font:28px/1 "DM Serif Display",serif;z-index:4;box-shadow:0 4px 10px #0006;transition:transform .4s,opacity .4s}
+.env:hover .sello{transform:scale(1.08) rotate(-6deg)}
+.abierto .tapa{transform:rotateX(180deg);z-index:0}
+.abierto .sello{opacity:0;transform:scale(.4)}
+.abierto .carta{animation:saca 1.5s .45s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes saca{0%{transform:none;z-index:1}50%{transform:translateY(-78%);z-index:1}51%{z-index:6}100%{transform:translateY(-14%) scale(1.14);z-index:6;box-shadow:0 24px 50px #0007}}
+.sb .saltar{background:none;border:0;color:#cde7e6;text-decoration:underline;min-height:44px;font-size:15px}
+.sb .ir{position:relative;z-index:2;border:0;border-radius:99px;background:var(--gold);color:#10292d;font-weight:800;padding:0 26px;min-height:50px;opacity:0;transform:translateY(10px);transition:.5s 1.4s;pointer-events:none}
+.abierto~.ir,.sb.listo .ir{opacity:1;transform:none;pointer-events:auto}
 
-nav{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top)}
-nav .scroll{display:flex;gap:6px;padding:8px max(16px,env(safe-area-inset-left));max-width:1240px;margin:0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+/* ---------- portada ---------- */
+.hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;color:#fff;background:var(--deep);overflow:hidden;isolation:isolate}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s;z-index:-2}
+.hero video.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#032a3066 0%,#032a3000 35%,#032a30cc 78%,var(--deep) 100%)}
+.hero .wrap{width:100%;padding-top:96px;padding-bottom:48px}
+.hero .para{display:inline-block;font-weight:800;color:var(--sand);margin-bottom:10px;font-size:18px}
+.hero h1{font-size:clamp(48px,10vw,132px);line-height:.95;text-shadow:0 4px 30px #0006}
+.hero h1 i{color:var(--gold)}
+.hero p.lead{font-size:clamp(17px,2vw,21px);max-width:34em;margin:18px 0 28px;color:#e7f2f1}
+.cuenta{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.cuenta div{background:#ffffff14;border:1px solid #ffffff33;border-radius:18px;padding:12px 16px;min-width:88px;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cuenta b{display:block;font:clamp(30px,5vw,50px)/1 "DM Serif Display",serif;font-variant-numeric:tabular-nums}
+.cuenta span{font-size:14px;color:#cde7e6}
+.cuenta .msg{display:grid;align-content:center;text-align:left;font-weight:800;background:var(--bug);border-color:var(--bug);font-size:17px}
+.hero .cred{position:absolute;right:max(20px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));font-size:13px;color:#ffffffcc;text-shadow:0 1px 3px #000}
+.hero .cred a{color:#fff}
+.hero .bajar{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:#fff;font-weight:800;text-decoration:none;min-height:44px}
+.hero .bajar i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;display:grid;place-content:center;font-style:normal;animation:bota 1.8s infinite}
+@keyframes bota{50%{transform:translateY(5px)}}
+
+/* ---------- navegación ---------- */
+nav{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(16px,env(safe-area-inset-left));max-width:1240px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 nav .scroll::-webkit-scrollbar{display:none}
-nav a{flex:none;text-decoration:none;color:inherit;font-weight:800;padding:10px 12px;border-radius:12px;min-height:44px;display:flex;align-items:center;gap:6px}
-nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+nav a{flex:none;text-decoration:none;color:inherit;font-weight:800;padding:8px 12px;border-radius:12px;min-height:44px;display:flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+nav a:hover{background:var(--line)}
 nav a b{color:var(--bug)}
+nav a.on{background:var(--sea);color:#fff}nav a.on b{color:var(--gold)}
 
-.prog{display:flex;align-items:center;gap:14px;margin:32px 0 8px;font-weight:700}
+/* ---------- semana en postales ---------- */
+.semana{background:var(--deep);color:#fff;padding:56px 0 64px}
+.semana h2,.mapa h2,.tips h2{font-size:clamp(32px,4.6vw,52px)}
+.semana .sub{color:#cde7e6;margin:10px 0 24px;max-width:44em}
+.posts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.post{position:relative;display:block;aspect-ratio:3/4.2;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;scroll-snap-align:start;background:#0a5b64;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.post img,.post video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post video{opacity:0;transition:opacity .4s}
+.post.play video{opacity:1}
+.post::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#021e22e6)}
+.post div{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
+.post small{font-weight:800;color:var(--sand);font-size:14px}
+.post b{display:block;font:24px/1.05 "DM Serif Display",serif;font-weight:400;margin-top:2px}
+.post:hover,.post:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 30px #0007}
+.post.bd{outline:3px solid var(--bug);outline-offset:-3px}
+.post.bd small{color:#ff8cc0}
+
+/* ---------- días ---------- */
+.prog{display:flex;align-items:center;gap:14px;margin:36px 0 8px;font-weight:800}
 .bar{flex:1;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--bug);transition:width .3s}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--bug));transition:width .5s}
 .key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);margin-bottom:8px}
 .key span{display:flex;align-items:center;gap:6px}
 .key i{width:14px;height:14px;border-radius:4px;border:2px solid var(--line)}
-
-section.day{padding:36px 0 12px}
-.dh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:20px}
-.date{width:92px;height:92px;border-radius:20px;display:grid;place-content:center;text-align:center;color:#1c1a17;font-weight:800;line-height:1.1}
-.date span{font-family:"Alfa Slab One",serif;font-size:40px;font-weight:400}
-.dh h2{font-size:clamp(26px,4vw,42px)}
-.dh p{margin:6px 0 0;color:var(--soft)}
-.where{display:inline-block;margin-top:8px;font-size:14px;font-weight:800;padding:4px 12px;border-radius:99px;background:var(--isl);color:var(--ink)}
-.bday .date{background:var(--bug)!important;color:#fff}
-.bday .dh h2{color:var(--bug)}
-.ban{background:var(--bug);color:#fff;border-radius:20px;padding:18px 20px;margin:0 0 20px;font-weight:700}
-.ban b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:24px;margin-bottom:4px}
-
+section.day{padding:44px 0 8px}
+.portada{position:relative;border-radius:26px;overflow:hidden;min-height:230px;display:grid;align-items:end;color:#fff;margin-bottom:22px;background:var(--sea)}
+.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#032a30ee 0%,#032a3099 55%,#032a3022 100%)}
+.portada .in{position:relative;z-index:1;padding:26px clamp(18px,3vw,34px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end}
+.fecha{text-align:center;line-height:1;font-weight:800;color:var(--sand)}
+.fecha span{display:block;font:clamp(56px,8vw,88px)/.9 "DM Serif Display",serif;color:#fff}
+.portada h2{font-size:clamp(30px,4.4vw,50px)}
+.portada p{margin:8px 0 0;max-width:42em;color:#e3f0ef}
+.where{display:inline-block;margin-top:10px;font-size:14px;font-weight:800;padding:5px 12px;border-radius:99px;background:var(--gold);color:#10292d}
 ol{list-style:none;margin:0;padding:0;position:relative}
-ol::before{content:"";position:absolute;left:83px;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--line)}
+ol::before{content:"";position:absolute;left:83px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
 li{display:grid;grid-template-columns:64px 40px minmax(0,1fr);padding:7px 0}
 .t{font-weight:800;padding-top:15px;text-align:right;padding-right:10px;font-variant-numeric:tabular-nums}
 .dot{width:20px;height:20px;border-radius:50%;margin:17px auto 0;border:4px solid var(--bg);position:relative;z-index:1}
-.c{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
-.c h3{font-size:20px;font-family:"Nunito Sans",sans-serif;font-weight:800;line-height:1.25;padding-top:6px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;transition:transform .25s,box-shadow .25s}
+.c:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0b2a2e1f}
+.c h3{font:800 20px/1.25 "Nunito Sans",sans-serif;padding-top:6px}
 .c p{margin:0;grid-column:1/-1;color:var(--soft)}
 .c .go{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--soft);margin-top:4px}
 .c em{grid-column:1/-1;font-style:normal;font-weight:800;color:var(--bug);font-size:15px}
@@ -76,6 +133,55 @@ li.i .c{background:var(--isl)}
 li.v .c{border-style:dashed}
 li.b .c{background:var(--bd);border-color:var(--bug)}
 li.done .c{opacity:.55}li.done h3{text-decoration:line-through}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .c{animation:sube linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .portada img{animation:zoom linear both;animation-timeline:view()}
+ }
+}
+@keyframes sube{from{transform:translateY(28px) scale(.98)}}
+@keyframes zoom{from{transform:scale(1.18)}to{transform:scale(1.02)}}
+
+/* ---------- cumpleaños ---------- */
+.cumple{margin:0 0 24px;border-radius:26px;background:var(--bug);color:#fff;padding:clamp(20px,3.4vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;overflow:hidden;position:relative}
+.cumple h3{font-size:clamp(30px,4.6vw,52px)}
+.cumple p{margin:10px 0 0;color:#ffe3ef}
+.torta{border:0;background:none;padding:0;width:100%;max-width:340px;justify-self:center;display:grid;justify-items:center;gap:8px;color:#fff;font-weight:800}
+.torta svg{width:100%;height:auto;overflow:visible}
+.llama{transform-origin:50% 100%;transform-box:fill-box;animation:llama .5s ease-in-out infinite alternate;transition:opacity .3s,transform .3s}
+@keyframes llama{to{transform:scale(.85,1.12) rotate(3deg)}}
+.apagada .llama{opacity:0;transform:scale(0);animation:none}
+.humo{opacity:0}
+.apagada .humo{animation:humo 1.6s ease-out forwards}
+@keyframes humo{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-36px)}}
+.raspa{grid-column:1/-1;position:relative;border-radius:18px;overflow:hidden;background:#fff;color:#10292d;min-height:150px}
+.raspa .debajo{padding:20px 22px;display:grid;gap:6px}
+.raspa .debajo b{font:clamp(22px,3vw,30px)/1.1 "DM Serif Display",serif;font-weight:400;color:var(--bug)}
+.raspa .debajo span{color:#4d5f61}
+.raspa canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;transition:opacity .6s}
+.raspa canvas.fuera{opacity:0;pointer-events:none}
+
+/* ---------- consejos y pie ---------- */
+.tips{background:var(--gold);color:#10292d;margin-top:52px;padding:56px 0}
+.tips h2{margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.tip{background:#fffaf2;border-radius:18px;padding:16px 18px}
+.tip b{display:block;font-size:18px;margin-bottom:4px}
+.tip p{margin:0}
+footer{background:var(--deep);color:#fff;padding:56px 0 calc(40px + env(safe-area-inset-bottom));text-align:center}
+footer h2{font-size:clamp(34px,6vw,64px)}
+footer h2 i{color:var(--gold)}
+footer p{max-width:40em;margin:14px auto 0;color:#cde7e6}
+footer small{display:block;margin-top:22px;font-size:14px;color:#9fbcbd}
+footer small a{color:#fff}
+footer .otra{margin-top:18px;border:1px solid #ffffff55;background:none;border-radius:99px;padding:0 20px;min-height:44px;color:#fff;font-weight:800}
+
+#petalos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+@media(max-width:820px){
+ .cumple{grid-template-columns:minmax(0,1fr)}
+ .torta{max-width:260px}
+}
 @media(max-width:560px){
  body{font-size:16px}
  ol::before{left:55px}
@@ -83,75 +189,59 @@ li.done .c{opacity:.55}li.done h3{text-decoration:line-through}
  .t{font-size:13px;padding-right:4px}
  .dot{width:16px;height:16px;border-width:3px}
  .c{padding:10px 12px}.c h3{font-size:17px}
- .date{width:72px;height:72px;border-radius:16px;font-size:14px}.date span{font-size:30px}
- .dh{gap:12px}
+ .portada .in{grid-template-columns:minmax(0,1fr);gap:8px}
+ .fecha{text-align:left;display:flex;align-items:baseline;gap:8px}.fecha span{font-size:52px}
+ .cuenta div{min-width:70px;padding:10px 12px}
+ .posts{grid-auto-columns:minmax(170px,1fr)}
 }
-
-.tips{background:var(--sun);color:#1c1a17;margin-top:44px;padding:44px 0}
-.tips h2{font-size:clamp(28px,4vw,44px);margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.tip{background:#fff;border-radius:16px;padding:16px 18px}
-.tip b{display:block;font-size:18px;margin-bottom:4px}
-.tip p{margin:0}
-footer{background:var(--bug);color:#fff;padding:26px 0 calc(26px + env(safe-area-inset-bottom));font-weight:700}
-footer p{margin:0}
-footer small{display:block;font-weight:400;opacity:.92;margin-top:6px;font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="mapa.css">
 </head>
 <body>
 
-<header>
+<div id="sobre" role="dialog" aria-modal="true" aria-label="Sobre sorpresa">
+  <div class="sb">
+    <p>Tienes un sobre</p>
+    <button type="button" class="env" id="env" aria-label="Abrir el sobre">
+      <span class="cuerpo"></span>
+      <span class="carta"><b>Anea, prepara la maleta.</b><span>Del 17 al 24 de febrero nos vamos a Cartagena de Indias: murallas, atardeceres, dos noches en una isla del Caribe y un cumpleaños que no vas a olvidar.</span></span>
+      <span class="frente"></span>
+      <span class="tapa"></span>
+      <span class="sello">A</span>
+    </button>
+    <button type="button" class="ir" id="ir">Ver nuestro viaje</button>
+    <button type="button" class="saltar" id="saltar">Saltar</button>
+  </div>
+</div>
+
+<header class="hero" id="inicio">
+  <video muted playsinline preload="auto" poster="videos/hero-atardecer.jpg" class="on" aria-hidden="true"></video>
+  <video muted playsinline preload="none" aria-hidden="true"></video>
+  <span class="cred" id="cred"></span>
   <div class="wrap">
-    <div>
-      <h1>Cartagena, del 17 al 24 de febrero</h1>
-      <p>Un día en Lima y seis noches en Cartagena para dos, entre murallas, mar turquesa y música en la calle, con un cumpleaños para recordar.</p>
-      <span class="pill" id="count">Miércoles 17 – miércoles 24 de febrero de 2027</span>
-    </div>
-    <svg viewBox="0 0 600 380" role="img" aria-label="Fachadas coloniales de colores con balcones de madera, buganvillas y la Torre del Reloj">
-      <circle cx="510" cy="70" r="40" fill="#f5b915"/>
-      <rect x="262" y="60" width="76" height="320" fill="#f3e3b5"/>
-      <rect x="252" y="140" width="96" height="14" fill="#e0c98d"/>
-      <path d="M262 60 L300 18 L338 60Z" fill="#c9502e"/>
-      <circle cx="300" cy="100" r="22" fill="#fff" stroke="#1c1a17" stroke-width="4"/>
-      <path d="M300 100 V86 M300 100 H311" stroke="#1c1a17" stroke-width="4" stroke-linecap="round"/>
-      <path d="M278 380 V250 a22 22 0 0 1 44 0 V380Z" fill="#7a4a2b"/>
-      <rect x="0" y="160" width="130" height="220" fill="#f5b915"/>
-      <rect x="0" y="150" width="136" height="14" fill="#c9502e"/>
-      <rect x="22" y="196" width="34" height="50" fill="#3a6b4f"/><rect x="76" y="196" width="34" height="50" fill="#3a6b4f"/>
-      <rect x="10" y="244" width="112" height="10" fill="#7a4a2b"/>
-      <path d="M14 254 V276 M30 254 V276 M46 254 V276 M62 254 V276 M78 254 V276 M94 254 V276 M110 254 V276" stroke="#7a4a2b" stroke-width="4"/>
-      <rect x="10" y="274" width="112" height="6" fill="#7a4a2b"/>
-      <rect x="44" y="300" width="44" height="80" rx="4" fill="#0a5a5e"/>
-      <rect x="130" y="200" width="132" height="180" fill="#4fb3d9"/>
-      <rect x="130" y="190" width="132" height="12" fill="#fff"/>
-      <rect x="150" y="228" width="30" height="46" fill="#fff"/><rect x="212" y="228" width="30" height="46" fill="#fff"/>
-      <rect x="176" y="300" width="40" height="80" fill="#7a4a2b"/>
-      <rect x="338" y="150" width="128" height="230" fill="#f08bb0"/>
-      <rect x="332" y="140" width="140" height="14" fill="#c9502e"/>
-      <rect x="358" y="186" width="32" height="50" fill="#fff"/><rect x="414" y="186" width="32" height="50" fill="#fff"/>
-      <rect x="346" y="236" width="112" height="10" fill="#3a6b4f"/>
-      <path d="M350 246 V268 M366 246 V268 M382 246 V268 M398 246 V268 M414 246 V268 M430 246 V268 M446 246 V268" stroke="#3a6b4f" stroke-width="4"/>
-      <rect x="346" y="266" width="112" height="6" fill="#3a6b4f"/>
-      <rect x="380" y="300" width="44" height="80" rx="4" fill="#7a4a2b"/>
-      <rect x="466" y="190" width="134" height="190" fill="#f07a2b"/>
-      <rect x="466" y="180" width="134" height="12" fill="#fff"/>
-      <rect x="490" y="220" width="32" height="50" fill="#fff"/><rect x="546" y="220" width="32" height="50" fill="#fff"/>
-      <rect x="512" y="300" width="44" height="80" fill="#0a5a5e"/>
-      <g fill="#d6246e">
-        <circle cx="12" cy="168" r="14"/><circle cx="34" cy="176" r="11"/><circle cx="20" cy="190" r="9"/><circle cx="120" cy="250" r="10"/><circle cx="128" cy="266" r="8"/>
-        <circle cx="462" cy="150" r="16"/><circle cx="476" cy="168" r="12"/><circle cx="458" cy="176" r="10"/><circle cx="470" cy="192" r="8"/><circle cx="350" cy="232" r="9"/>
-        <circle cx="595" cy="200" r="14"/><circle cx="580" cy="212" r="9"/>
-      </g>
-      <g fill="#3a6b4f"><circle cx="26" cy="160" r="6"/><circle cx="472" cy="140" r="6"/><circle cx="482" cy="184" r="5"/></g>
-    </svg>
+    <span class="para">Para Anea</span>
+    <h1>Cartagena <i>de Indias</i></h1>
+    <p class="lead">Un día en Lima y seis noches en el Caribe para dos: murallas de colores, atardeceres sobre la bahía, dos noches en una isla y un cumpleaños para recordar.</p>
+    <div class="cuenta" id="cuenta" aria-live="off"><div class="msg">Miércoles 17 al miércoles 24 de febrero de 2027</div></div>
+    <a class="bajar" href="#semana"><i>↓</i> Descubrir la semana</a>
   </div>
 </header>
+
+<nav aria-label="Días del viaje"><div class="scroll" id="nav"></div></nav>
+
+<section class="semana" id="semana">
+  <div class="wrap">
+    <h2>La semana en postales</h2>
+    <p class="sub">Pasa el cursor o toca una postal para verla en movimiento; ábrela para ir a ese día.</p>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
 
 <section class="mapa" id="mapa">
   <div class="wrap">
     <h2>El recorrido en 3D</h2>
-    <p class="sub">Elige un día y pulsa «Ver recorrido». La luz cambia con la hora de cada parada.</p>
+    <p class="sub">Elige un día y pulsa «Ver recorrido». La luz cambia con la hora de cada parada y en cada lugar aparece un video corto.</p>
     <div class="m-dias" id="m-dias" role="group" aria-label="Elegir día"></div>
     <div class="m-caja">
       <div class="m-vista" id="m-vista">
@@ -169,8 +259,6 @@ footer small{display:block;font-weight:400;opacity:.92;margin-top:6px;font-size:
   </div>
 </section>
 
-<nav aria-label="Días del viaje"><div class="scroll" id="nav"></div></nav>
-
 <main class="wrap">
   <div class="prog"><span id="ptxt">0 de 0 hechos</span><div class="bar"><i id="pbar"></i></div></div>
   <div class="key"><span><i style="background:var(--meal)"></i>Comidas</span><span><i style="background:var(--isl)"></i>Corona Island</span><span><i style="background:var(--bd);border-color:var(--bug)"></i>Cumpleaños</span><span><i style="border-style:dashed"></i>Vuelos y traslados</span></div>
@@ -186,15 +274,18 @@ footer small{display:block;font-weight:400;opacity:.92;margin-top:6px;font-size:
 
 <footer>
   <div class="wrap">
-    <p>¡Buen viaje y feliz cumpleaños a tu esposa!</p>
-    <small>Horarios orientativos. Confirma horarios y precios con cada lugar, el hotel y la isla antes de ir.</small>
+    <h2>¡Feliz cumpleaños, <i>Anea</i>!</h2>
+    <p>Y buen viaje a los dos. Horarios orientativos: confirma horarios y precios con cada lugar, el hotel y la isla antes de ir.</p>
+    <button type="button" class="otra" id="otra">Abrir el sobre otra vez</button>
+    <small>Videos de la portada y las postales: <a href="https://www.pexels.com/license/">Pexels</a> (Luis Adolfo Burgos, Enrique, Hiurich G., Aaron Hairston, Taryn Elliott, Adrien JACTA y otros autores). Las islas son escenas de referencia.</small>
   </div>
 </footer>
 
+<canvas id="petalos" aria-hidden="true"></canvas>
+
 <script>
 {
-const C=['#4fb3d9','#f5b915','#d6246e','#f07a2b','#7fd1a8','#7fd1a8','#4fb3d9','#c9a7f0'];
-/* tipo: m = comida, v = vuelo/traslado, i = isla, b = cumpleaños */
+const C=['#4fb3d9','#f2b33d','#e6197a','#f07a2b','#36b5a8','#36b5a8','#4fb3d9','#c9a7f0'];
 const D=[
  {d:17,w:'Mié',t:'Un día en Lima',s:'Como ya la conocen, algo sencillo: almorzar rico, un café frente al mar y descansar. El vuelo a Cartagena sale de madrugada, ya el jueves.',a:[
   ['08:00','Desayuno antes de salir','Algo ligero antes del aeropuerto.','','m'],
@@ -281,28 +372,109 @@ const T=[
  ['Dinero y taxis','Lleva pesos colombianos en efectivo. Los taxis no usan taxímetro: acuerda el precio antes.'],
  ['Cómo moverse','Tu hotel está en Bocagrande, a unos 3,5 km del centro: calcula 10 a 15 minutos de taxi por trayecto, y más en hora punta. Ya en el centro y Getsemaní, casi todo se hace a pie en 5 a 20 minutos.']
 ];
+/* portada de cada día: imagen y video corto */
+const P={17:'lima',18:'sanpedro',19:'cupulas',20:'centro',21:'corales',22:'playa',23:'islas',24:'bocagrande'};
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const K='ctg-feb-hecho';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 if(!S.v2){const o=S;S={v2:0};for(const k in o){const [d,j]=k.split('-').map(Number);if(d===18)S['18-'+(j+1)]=o[k];else if(d===17){if(j===5)S['18-0']=o[k];else if(j<3)S[k]=o[k]}else S[k]=o[k]}S.v2='si';try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 if(!S.v3){for(let n=8;n>4;n--)if(S['20-'+n]!==undefined){S['20-'+(n+1)]=S['20-'+n];delete S['20-'+n]}S.v3='si'}
-const nav=document.getElementById('nav');
+const $=id=>document.getElementById(id);
+const nav=$('nav');
 nav.innerHTML=D.map(x=>`<a href="#dia-${x.d}">${x.w} <b>${x.d}</b></a>`).join('');
-document.getElementById('days').innerHTML=D.map((x,i)=>`<section class="day${x.b?' bday':''}" id="dia-${x.d}">
- <div class="dh"><div class="date" style="background:${C[i]}">${x.w}<span>${x.d}</span>feb</div><div><h2>${x.t}</h2><p>${x.s}</p>${x.w2?`<span class="where">${x.w2}</span>`:''}</div></div>
- ${x.b?'<div class="ban"><b>Feliz cumpleaños</b>Todo lo marcado en rosa es para Anea: desayuno sorpresa, compras en La Serrezuela, brindis al atardecer en una azotea, paseo en coche y cena con serenata en el patio de Alma.</div>':''}
- <ol>${x.a.map((a,j)=>{const id=x.d+'-'+j,on=S[id];return `<li class="${a[4]||''}${on?' done':''}"><span class="t">${a[0]}</span><span class="dot" style="background:${a[4]==='b'?'#d6246e':C[i]}"></span>
+
+/* postales */
+$('posts').innerHTML=D.map(x=>`<a class="post${x.b?' bd':''}" href="#dia-${x.d}" data-v="${P[x.d]}"><img src="videos/${P[x.d]}.jpg" alt="" loading="lazy"><video muted playsinline loop preload="none"></video><div><small>${x.w} ${x.d} de febrero</small><b>${x.t}</b></div></a>`).join('');
+const vivo=a=>{const v=a.querySelector('video');if(!v.src)v.src='videos/'+a.dataset.v+'.mp4';const p=v.play();if(p)p.then(()=>a.classList.add('play')).catch(()=>{})};
+const quieta=a=>{a.classList.remove('play');a.querySelector('video').pause()};
+for(const a of document.querySelectorAll('.post')){a.addEventListener('pointerenter',()=>vivo(a));a.addEventListener('pointerleave',()=>quieta(a));a.addEventListener('focus',()=>vivo(a));a.addEventListener('blur',()=>quieta(a))}
+
+/* días */
+const cumple=`<div class="cumple">
+ <div><h3>Hoy cumple Anea</h3><p>Todo lo marcado en rosa es para ella: desayuno sorpresa, compras en La Serrezuela, brindis al atardecer en una azotea, paseo en coche por la ciudad iluminada y cena en el patio de Alma.</p></div>
+ <button type="button" class="torta" id="torta" aria-label="Soplar las velas">
+  <svg viewBox="0 0 240 200" aria-hidden="true">
+   <ellipse cx="120" cy="186" rx="104" ry="12" fill="#0003"/>
+   <path d="M30 120 h180 v52 a90 14 0 0 1 -180 0Z" fill="#fff1d6"/><ellipse cx="120" cy="120" rx="90" ry="14" fill="#fffaf0"/>
+   <path d="M30 120 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0" fill="none" stroke="#ff8cc0" stroke-width="8" stroke-linecap="round"/>
+   <path d="M52 78 h136 v40 a68 11 0 0 1 -136 0Z" fill="#ffd4e6"/><ellipse cx="120" cy="78" rx="68" ry="11" fill="#ffe8f1"/>
+   <g fill="#f2b33d"><circle cx="70" cy="104" r="5"/><circle cx="120" cy="108" r="5"/><circle cx="170" cy="104" r="5"/><circle cx="60" cy="150" r="5"/><circle cx="120" cy="156" r="5"/><circle cx="180" cy="150" r="5"/></g>
+   <g><rect x="86" y="44" width="8" height="32" rx="3" fill="#4fb3d9"/><rect x="116" y="38" width="8" height="38" rx="3" fill="#f2b33d"/><rect x="146" y="44" width="8" height="32" rx="3" fill="#36b5a8"/></g>
+   <g class="llama"><path d="M90 42 c-8 -8 -2 -18 0 -24 c2 6 8 16 0 24Z" fill="#ffb11a"/></g>
+   <g class="llama"><path d="M120 36 c-8 -8 -2 -18 0 -24 c2 6 8 16 0 24Z" fill="#ffb11a"/></g>
+   <g class="llama"><path d="M150 42 c-8 -8 -2 -18 0 -24 c2 6 8 16 0 24Z" fill="#ffb11a"/></g>
+   <g class="humo" fill="#ffffffaa"><circle cx="90" cy="34" r="5"/><circle cx="120" cy="28" r="6"/><circle cx="150" cy="34" r="5"/></g>
+  </svg>
+  <span id="soplo">Toca para soplar las velas</span>
+ </button>
+ <div class="raspa"><div class="debajo"><b>Esta noche: brindis en Alyzia Rooftop, coche por la ciudad iluminada y cena en Alma</b><span>Champaña con las cúpulas al atardecer, un paseo entre murallas y una mesa en el patio colonial, con postre y vela.</span></div><canvas id="raspa" aria-label="Raspa para descubrir el plan de la noche"></canvas></div>
+</div>`;
+$('days').innerHTML=D.map((x,i)=>`<section class="day${x.b?' bday':''}" id="dia-${x.d}">
+ <div class="portada"><img src="videos/${P[x.d]}.jpg" alt="" loading="lazy"><div class="in"><div class="fecha">${x.w}<span>${x.d}</span>feb</div><div><h2>${x.t}</h2><p>${x.s}</p>${x.w2?`<span class="where">${x.w2}</span>`:''}</div></div></div>
+ ${x.b?cumple:''}
+ <ol>${x.a.map((a,j)=>{const id=x.d+'-'+j,on=S[id];return `<li class="${a[4]||''}${on?' done':''}"><span class="t">${a[0]}</span><span class="dot" style="background:${a[4]==='b'?'#e6197a':C[i]}"></span>
  <div class="c"><h3>${a[1]}</h3><label><input type="checkbox" data-id="${id}" ${on?'checked':''} aria-label="Hecho: ${a[1]}"> Hecho</label>${a[2]?`<p>${a[2]}</p>`:''}${a[5]?`<span class="go">→ Cómo llegar: ${a[5]}</span>`:''}${Array.isArray(a[7])?`<div class="ruta">${a[7].map((p,n)=>`<div class="rp"><i>${n+1}</i><p><b>${p[0]}</b>${p[1]}<span class="foto"><b>Foto:</b> ${p[2]}</span></p></div>`).join('')}</div>`:a[7]?`<p class="foto"><b>Foto:</b> ${a[7]}</p>`:''}${a[6]?`<p class="ella"><b>Para ella:</b> ${a[6]}</p>`:''}${a[3]?`<em>${a[3]}</em>`:''}</div></li>`}).join('')}</ol></section>`).join('');
-document.getElementById('tips').innerHTML=T.map(t=>`<div class="tip"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
+$('tips').innerHTML=T.map(t=>`<div class="tip"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
 const total=D.reduce((n,x)=>n+x.a.length,0);
-const upd=()=>{const n=Object.values(S).filter(v=>v===true).length;document.getElementById('ptxt').textContent=`${n} de ${total} hechos`;document.getElementById('pbar').style.width=(n/total*100)+'%'};
-document.getElementById('days').addEventListener('change',e=>{const b=e.target;if(!b.dataset.id)return;S[b.dataset.id]=b.checked;b.closest('li').classList.toggle('done',b.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(er){}upd()});
+const upd=()=>{const n=Object.values(S).filter(v=>v===true).length;$('ptxt').textContent=`${n} de ${total} hechos`;$('pbar').style.width=(n/total*100)+'%'};
+$('days').addEventListener('change',e=>{const b=e.target;if(!b.dataset.id)return;S[b.dataset.id]=b.checked;b.closest('li').classList.toggle('done',b.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(er){}upd();if(b.checked){const r=b.getBoundingClientRect();lluvia(18,r.left+r.width/2,r.top)}});
 upd();
-const now=new Date(),start=new Date(2027,1,17),end=new Date(2027,1,24);
-const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const dd=Math.round((start-today)/864e5);
-const pill=document.getElementById('count');
-if(dd>1)pill.textContent=`Faltan ${dd} días · 17 al 24 de febrero`;
-else if(dd===1)pill.textContent='¡Mañana empieza el viaje!';
-else if(today<=end){pill.textContent='¡Buen viaje!';const a=nav.querySelector(`a[href="#dia-${today.getDate()}"]`);if(a&&today.getMonth()===1)a.style.background='var(--line)'}
+
+/* pétalos de buganvilla */
+const cv=$('petalos'),cx=cv.getContext('2d');let pet=[],corre=false;
+const COL=['#e6197a','#ff4f9c','#c2136a','#ff8cc0','#f2b33d'];
+function tam(){const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',tam);tam();
+function lluvia(n,x,y){if(quieto)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*6;pet.push({x:x??Math.random()*innerWidth,y:y??-20-Math.random()*innerHeight*.5,vx:x==null?(Math.random()-.5)*1.2:Math.cos(a)*v,vy:x==null?1+Math.random()*1.6:Math.sin(a)*v-4,r:Math.random()*6.3,vr:(Math.random()-.5)*.2,s:5+Math.random()*7,c:COL[i%COL.length],f:Math.random()*6.3})}if(!corre){corre=true;requestAnimationFrame(paso)}}
+function paso(){cx.clearRect(0,0,innerWidth,innerHeight);for(const p of pet){p.vy=Math.min(p.vy+.08,2.4);p.vx*=.985;p.f+=.05;p.x+=p.vx+Math.sin(p.f)*.6;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.abs(Math.cos(p.f))*.7+.3);cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,-p.s);cx.quadraticCurveTo(p.s,0,0,p.s);cx.quadraticCurveTo(-p.s,0,0,-p.s);cx.fill();cx.restore()}pet=pet.filter(p=>p.y<innerHeight+30);if(pet.length)requestAnimationFrame(paso);else{corre=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+
+/* sobre */
+const sobre=$('sobre'),env=$('env'),VISTO='ctg-sobre';
+const cerrar=()=>{sobre.classList.add('fuera');document.body.style.overflow='';heroPlay()};
+const abrir=()=>{if(env.classList.contains('abierto'))return;env.classList.add('abierto');sobre.querySelector('.sb').classList.add('listo');setTimeout(()=>lluvia(140),700);try{localStorage.setItem(VISTO,'1')}catch(e){}};
+env.addEventListener('click',abrir);$('ir').addEventListener('click',cerrar);$('saltar').addEventListener('click',()=>{try{localStorage.setItem(VISTO,'1')}catch(e){}cerrar()});
+$('otra').addEventListener('click',()=>{env.classList.remove('abierto');sobre.querySelector('.sb').classList.remove('listo');sobre.classList.remove('fuera');document.body.style.overflow='hidden';env.focus()});
+let visto=false;try{visto=!!localStorage.getItem(VISTO)}catch(e){}
+if(visto)sobre.classList.add('fuera');else document.body.style.overflow='hidden';
+
+/* portada con videos que se alternan */
+const HV=[['atardecer','Atardecer sobre la bahía','Luis Adolfo Burgos','colombia-atardecer-botes-centrohistorico-4299532'],['cupulas','Las cúpulas del centro','Enrique','aerial-historic-drone-colombia-3940061'],['sanpedro','Plaza de San Pedro Claver','Enrique','aerial-historic-drone-colombia-3940078'],['islas','Islas del Caribe (referencia)','Hiurich G.','aerial-view-of-a-small-tropical-island-13330454']];
+const hv=[...document.querySelectorAll('.hero video')],cred=$('cred');let hi=0,ha=0,hOn=false;
+function credito(c){cred.textContent=c[1]+' · Video: '+c[2]+' / ';const a=document.createElement('a');a.href='https://www.pexels.com/video/'+c[3]+'/';a.textContent='Pexels';a.target='_blank';a.rel='noopener';cred.append(a)}
+function carga(v,c){if(v.dataset.s!==c[0]){v.dataset.s=c[0];v.poster='videos/hero-'+c[0]+'.jpg';v.src='videos/hero-'+c[0]+'.mp4'}}
+function heroPlay(){if(hOn)return;hOn=true;carga(hv[0],HV[0]);credito(HV[0]);if(quieto)return;const p=hv[0].play();if(p)p.catch(()=>{});
+ for(const v of hv)v.addEventListener('ended',()=>{if(v!==hv[ha])return;hi=(hi+1)%HV.length;const n=hv[1-ha];carga(n,HV[hi]);n.currentTime=0;const q=n.play();if(q)q.catch(()=>{});n.classList.add('on');v.classList.remove('on');ha=1-ha;credito(HV[hi])});
+ carga(hv[1],HV[1])}
+if(visto)heroPlay();
+
+/* cuenta regresiva en vivo */
+const start=new Date(2027,1,17,9,50),end=new Date(2027,1,24,23,59),cu=$('cuenta');
+function cuenta(){const now=new Date(),ms=start-now;
+ if(ms>0){const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  cu.innerHTML=[[d,'días'],[h,'horas'],[m,'min'],[s,'seg']].map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('')+'<div class="msg">para despegar · 17 al 24 de febrero</div>'}
+ else{cu.innerHTML=`<div class="msg">${now<=end?'¡Buen viaje! Ya están en camino.':'Un viaje para recordar.'}</div>`;clearInterval(ti);
+  const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(t.getMonth()===1&&now<=end){const a=nav.querySelector(`a[href="#dia-${t.getDate()}"]`);if(a)a.classList.add('on')}}}
+const ti=setInterval(cuenta,1000);cuenta();
+
+/* día activo en la barra al bajar */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const a of nav.querySelectorAll('a'))a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);const a=nav.querySelector('a.on');if(a)a.scrollIntoView({block:'nearest',inline:'center',behavior:quieto?'auto':'smooth'})}},{rootMargin:'-45% 0px -50% 0px'});
+for(const s of document.querySelectorAll('section.day'))io.observe(s);
+
+/* velas */
+const torta=$('torta');
+torta.addEventListener('click',()=>{const r=torta.getBoundingClientRect();if(torta.classList.toggle('apagada')){$('soplo').textContent='¡Feliz cumpleaños, Anea! Pide un deseo';lluvia(160,r.left+r.width/2,r.top+r.height*.3)}else $('soplo').textContent='Toca para soplar las velas'});
+
+/* tarjeta para raspar */
+const rc=$('raspa'),rx=rc.getContext('2d');let raspando=false,hecho=false;
+function capa(){const r=devicePixelRatio||1,w=rc.clientWidth,h=rc.clientHeight;if(!w)return;rc.width=w*r;rc.height=h*r;rx.setTransform(r,0,0,r,0,0);
+ const g=rx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#f6d9a0');g.addColorStop(1,'#f2b33d');rx.globalCompositeOperation='source-over';rx.fillStyle=g;rx.fillRect(0,0,w,h);
+ rx.fillStyle='#10292d';rx.textAlign='center';rx.font='800 18px "Nunito Sans",sans-serif';rx.fillText('Raspa aquí: ¿qué pasa esta noche?',w/2,h/2+6)}
+const roR=new ResizeObserver(()=>{if(!hecho)capa()});roR.observe(rc);
+function rasca(e){const b=rc.getBoundingClientRect();rx.globalCompositeOperation='destination-out';rx.beginPath();rx.arc(e.clientX-b.left,e.clientY-b.top,24,0,7);rx.fill()}
+function revisa(){const d=rx.getImageData(0,0,rc.width,rc.height).data;let n=0;for(let i=3;i<d.length;i+=64)if(d[i]===0)n++;if(n/(d.length/64)>.45){hecho=true;rc.classList.add('fuera');const b=rc.getBoundingClientRect();lluvia(90,b.left+b.width/2,b.top)}}
+rc.addEventListener('pointerdown',e=>{raspando=true;try{rc.setPointerCapture(e.pointerId)}catch(_){}rasca(e)});
+rc.addEventListener('pointermove',e=>{if(raspando)rasca(e)});
+rc.addEventListener('pointerup',()=>{raspando=false;revisa()});
+rc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){hecho=true;rc.classList.add('fuera')}});rc.tabIndex=0;
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
