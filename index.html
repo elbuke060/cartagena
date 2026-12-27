@@ -60,6 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .cuenta b{display:block;font:clamp(30px,5vw,50px)/1 "DM Serif Display",serif;font-variant-numeric:tabular-nums}
 .cuenta span{font-size:14px;color:#cde7e6}
 .cuenta .msg{display:grid;align-content:center;text-align:left;font-weight:800;background:var(--bug);border-color:var(--bug);font-size:17px}
+.hero .tocar{top:38%}
 .hero .cred{position:absolute;right:max(20px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));font-size:13px;color:#ffffffcc;text-shadow:0 1px 3px #000}
 .hero .cred a{color:#fff}
 .hero .bajar{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:#fff;font-weight:800;text-decoration:none;min-height:44px}
@@ -85,6 +86,7 @@ nav a.on{background:var(--sea);color:#fff}nav a.on b{color:var(--gold)}
 .post video{opacity:0;transition:opacity .4s}
 .post.play video{opacity:1}
 .post::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#021e22e6)}
+.post .tocar{z-index:2}
 .post div{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
 .post small{font-weight:800;color:var(--sand);font-size:14px}
 .post b{display:block;font:24px/1.05 "DM Serif Display",serif;font-weight:400;margin-top:2px}
@@ -101,7 +103,7 @@ nav a.on{background:var(--sea);color:#fff}nav a.on b{color:var(--gold)}
 .key i{width:14px;height:14px;border-radius:4px;border:2px solid var(--line)}
 section.day{padding:44px 0 8px}
 .portada{position:relative;border-radius:26px;overflow:hidden;min-height:230px;display:grid;align-items:end;color:#fff;margin-bottom:22px;background:var(--sea)}
-.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+
 .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#032a30ee 0%,#032a3099 55%,#032a3022 100%)}
 .portada .in{position:relative;z-index:1;padding:26px clamp(18px,3vw,34px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end}
 .fecha{text-align:center;line-height:1;font-weight:800;color:var(--sand)}
@@ -136,7 +138,7 @@ li.done .c{opacity:.55}li.done h3{text-decoration:line-through}
 @supports (animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
   .c{animation:sube linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-  .portada img{animation:zoom linear both;animation-timeline:view()}
+  .portada video{animation:zoom linear both;animation-timeline:view()}
  }
 }
 @keyframes sube{from{transform:translateY(28px) scale(.98)}}
@@ -195,6 +197,12 @@ footer .otra{margin-top:18px;border:1px solid #ffffff55;background:none;border-r
 #visor p small{display:block;color:#bbb;font-size:13px}#visor a{color:#fff}
 #visor button{position:absolute;border:0;background:#ffffff22;color:#fff;width:48px;height:48px;border-radius:50%;font-size:24px}
 #visor .x{top:max(12px,env(safe-area-inset-top));right:12px}#visor .a{left:10px;top:50%}#visor .s{right:10px;top:50%}
+/* videos: botón ▶ si el teléfono bloquea la reproducción automática */
+.vbox{position:relative}
+.tocar{position:absolute;left:50%;top:50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid #fff;background:#0009;color:#fff;font-size:24px;display:none;place-content:center;padding-left:4px}
+.bloq>.tocar{display:grid}
+.portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portada .tocar{left:auto;top:14px;right:14px;margin:0;width:52px;height:52px;font-size:20px}
 #petalos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
 @media(max-width:820px){
@@ -235,7 +243,7 @@ footer .otra{margin-top:18px;border:1px solid #ffffff55;background:none;border-r
 </div>
 
 <header class="hero" id="inicio">
-  <video muted playsinline preload="auto" poster="videos/hero-atardecer.jpg" class="on" aria-hidden="true"></video>
+  <video muted autoplay playsinline preload="auto" poster="videos/hero-atardecer.jpg" class="on" aria-hidden="true"></video><button type="button" class="tocar" aria-label="Reproducir video">▶</button>
   <video muted playsinline preload="none" aria-hidden="true"></video>
   <span class="cred" id="cred"></span>
   <div class="wrap">
@@ -424,11 +432,17 @@ const $=id=>document.getElementById(id);
 const nav=$('nav');
 nav.innerHTML=D.map(x=>`<a href="#dia-${x.d}">${x.w} <b>${x.d}</b></a>`).join('');
 
+/* reproduce un video; si el navegador lo bloquea, muestra ▶ */
+function rep(v){if(quieto)return;const p=v.play();const c=v.closest('.vbox,.post,.m-video,.hero');if(p)p.then(()=>c&&c.classList.remove('bloq')).catch(()=>c&&c.classList.add('bloq'))}
+document.addEventListener('click',e=>{const t=e.target.closest('.tocar');if(!t)return;e.preventDefault();e.stopPropagation();const c=t.parentElement,v=c.querySelector('video');if(!v.src&&v.dataset.v)v.src='videos/'+v.dataset.v+'.mp4';v.muted=true;const p=v.play();if(p)p.then(()=>{c.classList.remove('bloq');c.classList.add('play')}).catch(()=>{})},true);
+const ioV=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src)v.src='videos/'+v.dataset.v+'.mp4';rep(v)}else v.pause()}},{threshold:.35});
 /* postales */
-$('posts').innerHTML=D.map(x=>`<a class="post${x.b?' bd':''}" href="#dia-${x.d}" data-v="${P[x.d]}"><img src="videos/${P[x.d]}.jpg" alt="" loading="lazy"><video muted playsinline loop preload="none"></video><div><small>${x.w} ${x.d} de febrero</small><b>${x.t}</b></div></a>`).join('');
-const vivo=a=>{const v=a.querySelector('video');if(!v.src)v.src='videos/'+a.dataset.v+'.mp4';const p=v.play();if(p)p.then(()=>a.classList.add('play')).catch(()=>{})};
+$('posts').innerHTML=D.map(x=>`<a class="post${x.b?' bd':''}" href="#dia-${x.d}" data-v="${P[x.d]}"><img src="videos/${P[x.d]}.jpg" alt="" loading="lazy"><video muted playsinline loop preload="none" data-v="${P[x.d]}"></video><button type="button" class="tocar" aria-label="Reproducir video">▶</button><div><small>${x.w} ${x.d} de febrero</small><b>${x.t}</b></div></a>`).join('');
+const vivo=a=>{const v=a.querySelector('video');if(!v.src)v.src='videos/'+a.dataset.v+'.mp4';v.muted=true;const p=v.play();if(p)p.then(()=>{a.classList.add('play');a.classList.remove('bloq')}).catch(()=>a.classList.add('bloq'))};
+const sinCursor=matchMedia('(hover:none)').matches;
+const ioP=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?vivo(e.target):quieta(e.target)},{threshold:.6});
 const quieta=a=>{a.classList.remove('play');a.querySelector('video').pause()};
-for(const a of document.querySelectorAll('.post')){a.addEventListener('pointerenter',()=>vivo(a));a.addEventListener('pointerleave',()=>quieta(a));a.addEventListener('focus',()=>vivo(a));a.addEventListener('blur',()=>quieta(a))}
+for(const a of document.querySelectorAll('.post')){if(sinCursor)ioP.observe(a);a.addEventListener('pointerenter',()=>vivo(a));a.addEventListener('pointerleave',()=>quieta(a));a.addEventListener('focus',()=>vivo(a));a.addEventListener('blur',()=>quieta(a))}
 
 /* días */
 const cumple=`<div class="cumple">
@@ -451,10 +465,11 @@ const cumple=`<div class="cumple">
  <div class="raspa"><div class="debajo"><b>Esta noche: brindis en Alyzia Rooftop, coche por la ciudad iluminada y cena en Alma</b><span>Champaña con las cúpulas al atardecer, un paseo entre murallas y una mesa en el patio colonial, con postre y vela.</span></div><canvas id="raspa" aria-label="Raspa para descubrir el plan de la noche"></canvas></div>
 </div>`;
 $('days').innerHTML=D.map((x,i)=>`<section class="day${x.b?' bday':''}" id="dia-${x.d}">
- <div class="portada"><img src="videos/${P[x.d]}.jpg" alt="" loading="lazy"><div class="in"><div class="fecha">${x.w}<span>${x.d}</span>feb</div><div><h2>${x.t}</h2><p>${x.s}</p>${x.w2?`<span class="where">${x.w2}</span>`:''}</div></div></div>
+ <div class="portada vbox"><video muted playsinline loop preload="none" poster="videos/${P[x.d]}.jpg" data-v="${P[x.d]}" aria-hidden="true"></video><button type="button" class="tocar" aria-label="Reproducir video">▶</button><div class="in"><div class="fecha">${x.w}<span>${x.d}</span>feb</div><div><h2>${x.t}</h2><p>${x.s}</p>${x.w2?`<span class="where">${x.w2}</span>`:''}</div></div></div>
  ${x.b?cumple:''}
  <ol>${x.a.map((a,j)=>{const id=x.d+'-'+j,on=S[id];return `<li class="${a[4]||''}${on?' done':''}"><span class="t">${a[0]}</span><span class="dot" style="background:${a[4]==='b'?'#e6197a':C[i]}"></span>
  <div class="c"><h3>${a[1]}</h3><label><input type="checkbox" data-id="${id}" ${on?'checked':''} aria-label="Hecho: ${a[1]}"> Hecho</label>${fotos(id)}${a[2]?`<p>${a[2]}</p>`:''}${real(id)}${a[5]?`<span class="go">→ Cómo llegar: ${a[5]}</span>`:''}${Array.isArray(a[7])?`<div class="ruta">${a[7].map((p,n)=>`<div class="rp"><i>${n+1}</i><p><b>${p[0]}</b>${p[1]}<span class="foto"><b>Foto:</b> ${p[2]}</span>${fotos(id+'-'+n)}${real(id+'-'+n)}</p></div>`).join('')}</div>`:a[7]?`<p class="foto"><b>Foto:</b> ${a[7]}</p>`:''}${a[6]?`<p class="ella"><b>Para ella:</b> ${a[6]}</p>`:''}${a[3]?`<em>${a[3]}</em>`:''}</div></li>`}).join('')}</ol></section>`).join('');
+for(const v of document.querySelectorAll('.portada video'))ioV.observe(v);
 $('tips').innerHTML=T.map(t=>`<div class="tip"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
 const total=D.reduce((n,x)=>n+x.a.length,0);
 const upd=()=>{const n=Object.values(S).filter(v=>v===true).length;$('ptxt').textContent=`${n} de ${total} hechos`;$('pbar').style.width=(n/total*100)+'%'};
@@ -494,8 +509,8 @@ const HV=[['atardecer','Atardecer sobre la bahía','Luis Adolfo Burgos','colombi
 const hv=[...document.querySelectorAll('.hero video')],cred=$('cred');let hi=0,ha=0,hOn=false;
 function credito(c){cred.textContent=c[1]+' · Video: '+c[2]+' / ';const a=document.createElement('a');a.href='https://www.pexels.com/video/'+c[3]+'/';a.textContent='Pexels';a.target='_blank';a.rel='noopener';cred.append(a)}
 function carga(v,c){if(v.dataset.s!==c[0]){v.dataset.s=c[0];v.poster='videos/hero-'+c[0]+'.jpg';v.src='videos/hero-'+c[0]+'.mp4'}}
-function heroPlay(){if(hOn)return;hOn=true;carga(hv[0],HV[0]);credito(HV[0]);if(quieto)return;const p=hv[0].play();if(p)p.catch(()=>{});
- for(const v of hv)v.addEventListener('ended',()=>{if(v!==hv[ha])return;hi=(hi+1)%HV.length;const n=hv[1-ha];carga(n,HV[hi]);n.currentTime=0;const q=n.play();if(q)q.catch(()=>{});n.classList.add('on');v.classList.remove('on');ha=1-ha;credito(HV[hi])});
+function heroPlay(){if(hOn)return;hOn=true;carga(hv[0],HV[0]);credito(HV[0]);if(quieto)return;rep(hv[0]);
+ for(const v of hv)v.addEventListener('ended',()=>{if(v!==hv[ha])return;hi=(hi+1)%HV.length;const n=hv[1-ha];carga(n,HV[hi]);n.currentTime=0;rep(n);n.classList.add('on');v.classList.remove('on');ha=1-ha;credito(HV[hi])});
  carga(hv[1],HV[1])}
 if(visto)heroPlay();
 

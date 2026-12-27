@@ -194,7 +194,7 @@ function general(){
   Object.assign(cG,{x:(a+b)/2,z:(c+d)/2+ex*.1,r:ex*1.8,ph:.8,th:0});mano.sig=false;cT.th-=Math.round(cT.th/(2*Math.PI))*2*Math.PI;pedir();
 }
 /* tarjeta de video: aparece al llegar a un lugar con clip y se reproduce unos segundos */
-const vb=document.createElement('figure');vb.className='m-video';vb.innerHTML='<video muted playsinline loop preload="none"></video><i></i><figcaption><b></b><small></small></figcaption>';vista.append(vb);
+const vb=document.createElement('figure');vb.className='m-video';vb.innerHTML='<video muted playsinline loop preload="none"></video><button type="button" class="tocar" aria-label="Reproducir video">▶</button><i></i><figcaption><b></b><small></small></figcaption>';vista.append(vb);
 const vv=vb.querySelector('video'),VER=6.5;vv.muted=true;
 const clipDe=()=>CLIP[dia+'-'+paradas[pos][1]];
 function ocultar(){vb.classList.remove('on');vv.pause()}
@@ -202,7 +202,7 @@ function clip(){const c=clipDe();if(!c)return ocultar();
   if(vv.dataset.s!==c[0]){vv.dataset.s=c[0];vv.poster='videos/'+c[0]+'.jpg';vv.src='videos/'+c[0]+'.mp4'}
   vb.querySelector('b').textContent=c[1]+(c[4]?' (imagen de referencia)':'');
   const s=vb.querySelector('small');s.textContent='Video: '+(c[2]||'autor en Pexels')+' · ';const a=document.createElement('a');a.href=c[3];a.textContent='Pexels';a.target='_blank';a.rel='noopener';s.append(a);
-  vb.classList.remove('on');void vb.offsetWidth;vb.classList.add('on');try{vv.currentTime=0}catch(_){}const p=vv.play();if(p)p.catch(()=>{})}
+  vb.classList.remove('on');void vb.offsetWidth;vb.classList.add('on');try{vv.currentTime=0}catch(_){}vv.muted=true;const p=vv.play();if(p)p.then(()=>vb.classList.remove('bloq')).catch(()=>vb.classList.add('bloq'))}
 function marcar(){clip();
   const p=paradas[pos];$('#m-hora').textContent=`${p[1]} · parada ${pos+1} de ${paradas.length}`;$('#m-tit').textContent=p[2];$('#m-det').textContent=p[3];
   lista.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-current',i===pos);if(i===pos&&lista.scrollHeight>lista.clientHeight+4)lista.scrollTo({top:b.offsetTop-lista.offsetTop-90,behavior:quieto?'auto':'smooth'})});
