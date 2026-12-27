@@ -480,12 +480,13 @@ function lluvia(n,x,y){if(quieto)return;for(let i=0;i<n;i++){const a=Math.random
 function paso(){cx.clearRect(0,0,innerWidth,innerHeight);for(const p of pet){p.vy=Math.min(p.vy+.08,2.4);p.vx*=.985;p.f+=.05;p.x+=p.vx+Math.sin(p.f)*.6;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.abs(Math.cos(p.f))*.7+.3);cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,-p.s);cx.quadraticCurveTo(p.s,0,0,p.s);cx.quadraticCurveTo(-p.s,0,0,-p.s);cx.fill();cx.restore()}pet=pet.filter(p=>p.y<innerHeight+30);if(pet.length)requestAnimationFrame(paso);else{corre=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
 
 /* sobre */
-const sobre=$('sobre'),env=$('env'),VISTO='ctg-sobre';
+const sobre=$('sobre'),env=$('env');
 const cerrar=()=>{sobre.classList.add('fuera');document.body.style.overflow='';heroPlay()};
-const abrir=()=>{if(env.classList.contains('abierto'))return;env.classList.add('abierto');sobre.querySelector('.sb').classList.add('listo');setTimeout(()=>lluvia(140),700);try{localStorage.setItem(VISTO,'1')}catch(e){}};
-env.addEventListener('click',abrir);$('ir').addEventListener('click',cerrar);$('saltar').addEventListener('click',()=>{try{localStorage.setItem(VISTO,'1')}catch(e){}cerrar()});
+const abrir=()=>{if(env.classList.contains('abierto'))return;env.classList.add('abierto');sobre.querySelector('.sb').classList.add('listo');setTimeout(()=>lluvia(140),700)};
+env.addEventListener('click',abrir);$('ir').addEventListener('click',cerrar);$('saltar').addEventListener('click',cerrar);
 $('otra').addEventListener('click',()=>{env.classList.remove('abierto');sobre.querySelector('.sb').classList.remove('listo');sobre.classList.remove('fuera');document.body.style.overflow='hidden';env.focus()});
-let visto=false;try{visto=!!localStorage.getItem(VISTO)}catch(e){}
+/* el sobre aparece cerrado en cada visita; con #viaje al final del enlace se entra directo */
+const visto=location.hash==='#viaje';
 if(visto)sobre.classList.add('fuera');else document.body.style.overflow='hidden';
 
 /* portada con videos que se alternan */
