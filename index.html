@@ -311,6 +311,7 @@ footer .otra{margin-top:18px;border:1px solid #ffffff55;background:none;border-r
 <div id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada"><img alt=""><p></p><button type="button" class="x" aria-label="Cerrar">×</button><button type="button" class="a" aria-label="Foto anterior">‹</button><button type="button" class="s" aria-label="Foto siguiente">›</button></div>
 <canvas id="petalos" aria-hidden="true"></canvas>
 
+<script src="fotos.js"></script>
 <script>
 {
 const C=['#4fb3d9','#f2b33d','#e6197a','#f07a2b','#36b5a8','#36b5a8','#4fb3d9','#c9a7f0'];
@@ -421,6 +422,7 @@ const F={
 '23-4':[['bocagrande','Bocagrande, la zona del hotel','Pexels (fotograma de video)',19258325]]};
 /* lugar exacto para abrir sus fotos reales en Google Maps */
 const Q={'17-2':'Miraflores, Lima','17-3':'Larcomar, Lima','18-3':'Nía Bakery, Cartagena','18-4-0':'Camellón de los Mártires, Cartagena','18-4-1':'Parque del Centenario, Cartagena','18-4-2':'Calle de la Sierpe, Getsemaní, Cartagena','18-4-3':'Plaza de la Trinidad, Getsemaní, Cartagena','18-4-4':'Calle San Juan, Getsemaní, Cartagena','18-5':'La Cocina de Pepina, Cartagena','18-7-0':'Torre del Reloj, Cartagena','18-7-1':'Portal de los Dulces, Cartagena','18-7-2':'Plaza de San Pedro Claver, Cartagena','18-7-3':'Calle de Don Sancho, Cartagena','18-7-4':'Plaza de Santo Domingo, Cartagena','18-8':'Baluarte de Santo Domingo, Cartagena','18-9':'Plaza de la Trinidad, Getsemaní, Cartagena','19-1-0':'Calle de los Siete Infantes, Cartagena','19-1-1':'La Serrezuela, Cartagena','19-2':'Sabine Bistró & Lounge, Cartagena','19-4':'Alyzia Rooftop, Hotel Movich, Cartagena','19-6':'Alma, Hotel Casa San Agustín, Cartagena','19-7':'Alquímico, Cartagena','20-1':'Castillo San Felipe de Barajas, Cartagena','20-2':'Las Botas Viejas, Cartagena','20-3':'Museo del Chocolate, Cartagena','20-4':'Juan del Mar, Cartagena','20-5-0':'Las Bóvedas, Cartagena','20-5-1':'Calle de la Cochera del Hobo, Cartagena','20-5-3':'Plaza Fernández de Madrid, Cartagena','20-8':'Candé, Cartagena','21-2':'Muelle La Bodeguita, Cartagena','21-5':'Corona Island, Islas del Rosario','23-3':'Club Náutico de Manga, Cartagena','23-5':'La Vitrola, Cartagena','24-1':'Aeropuerto Rafael Núñez, Cartagena'};
+for(const k in (window.FW||{}))F[k]=[...window.FW[k],...(F[k]||[])];
 const FL=[];
 const fotos=(k,chico)=>{const L=F[k];if(!L)return'';return `<div class="fotos${L.length===1?' una':''}">${L.map(f=>{const n=FL.push(f)-1;return `<button type="button" data-f="${n}" aria-label="Ampliar foto: ${f[1]}"><img src="fotos/${f[0]}.jpg" alt="${f[1]}" loading="lazy"><span>${f[1]}</span></button>`}).join('')}</div>`};
 const real=k=>Q[k]?`<a class="real" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(Q[k])}" target="_blank" rel="noopener">Ver fotos reales del lugar ↗</a>`:'';
@@ -478,7 +480,7 @@ upd();
 
 /* visor de fotos */
 const vi=$('visor'),vimg=vi.querySelector('img'),vp=vi.querySelector('p');let vn=0,antes=null;
-function ver(n){vn=(n+FL.length)%FL.length;const f=FL[vn];vimg.src='fotos/'+f[0]+'.jpg';vimg.alt=f[1];vp.textContent=f[1];const sm=document.createElement('small');sm.textContent='Foto: '+f[2]+' · ';const a=document.createElement('a');a.href=typeof f[3]==='number'?'https://www.pexels.com/photo/'+f[3]+'/':'https://www.pexels.com/video/'+f[3]+'/';a.textContent='ver original';a.target='_blank';a.rel='noopener';sm.append(a);vp.append(sm)}
+function ver(n){vn=(n+FL.length)%FL.length;const f=FL[vn];vimg.src='fotos/'+f[0]+'.jpg';vimg.alt=f[1];vp.textContent=f[1];const sm=document.createElement('small');sm.textContent='Foto: '+f[2]+' · ';const a=document.createElement('a');a.href=String(f[3]).startsWith('http')?f[3]:typeof f[3]==='number'?'https://www.pexels.com/photo/'+f[3]+'/':'https://www.pexels.com/video/'+f[3]+'/';a.textContent='ver original';a.target='_blank';a.rel='noopener';sm.append(a);vp.append(sm)}
 function cierra(){vi.classList.remove('on');document.body.style.overflow='';if(antes)antes.focus()}
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;antes=b;ver(+b.dataset.f);vi.classList.add('on');document.body.style.overflow='hidden';vi.querySelector('.x').focus()});
 vi.querySelector('.x').onclick=cierra;vi.querySelector('.a').onclick=()=>ver(vn-1);vi.querySelector('.s').onclick=()=>ver(vn+1);
