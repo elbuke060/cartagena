@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>Cartagena del 17 al 24 de febrero</title>
-<meta name="claude:search" content="Itinerario de viaje de una semana en febrero por Cartagena de Indias, Colombia, con un sobre sorpresa que se abre al entrar, portada de video, cuenta regresiva y una línea de tiempo día por día con horarios, comidas y cómo llegar. Incluye un día de cumpleaños con pastel de velas para soplar y una tarjeta para raspar, dos noches en una isla del Caribe y un mapa 3D animado con videos cortos de cada lugar. Colores del Caribe: turquesa profundo, buganvillas y dorado de atardecer.">
+<meta name="claude:search" content="Itinerario de viaje de una semana en febrero por Cartagena de Indias, Colombia, con un sobre sorpresa que se abre al entrar, portada de video, cuenta regresiva y una línea de tiempo día por día con horarios, comidas y cómo llegar. Incluye un día de cumpleaños con pastel de velas para soplar y una tarjeta para raspar, dos noches en una isla del Caribe y un mapa 3D animado con videos cortos de cada lugar. Las actividades muestran fotos grandes que se amplían en un visor y enlaces a las fotos reales de cada lugar. Colores del Caribe: turquesa profundo, buganvillas y dorado de atardecer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
@@ -176,6 +176,25 @@ footer small{display:block;margin-top:22px;font-size:14px;color:#9fbcbd}
 footer small a{color:#fff}
 footer .otra{margin-top:18px;border:1px solid #ffffff55;background:none;border-radius:99px;padding:0 20px;min-height:44px;color:#fff;font-weight:800}
 
+
+/* fotos de cada lugar */
+.fotos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:10px 0 4px}
+.fotos button{position:relative;display:block;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--line);aspect-ratio:3/2;cursor:zoom-in}
+.fotos.una{grid-template-columns:minmax(0,1fr)}.fotos.una button{aspect-ratio:16/9;max-height:420px;width:100%}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.fotos button:hover img{transform:scale(1.04)}
+.fotos button span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;background:linear-gradient(#0000,#000b);color:#fff;font-size:13px;font-weight:700;text-align:left}
+.rp .fotos{margin:8px 0 2px}.rp .fotos button{aspect-ratio:16/9}
+.real{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:800;color:var(--bug);text-decoration:none;min-height:36px}
+.real:hover{text-decoration:underline}
+.rp .real{margin-top:2px;min-height:32px}
+#visor{position:fixed;inset:0;z-index:70;background:#000;display:none;grid-template-rows:minmax(0,1fr) auto;color:#fff}
+#visor.on{display:grid}
+#visor img{width:100%;height:100%;object-fit:contain;padding:max(12px,env(safe-area-inset-top)) 12px 0}
+#visor p{margin:0;padding:12px 64px calc(14px + env(safe-area-inset-bottom));text-align:center;font-size:15px}
+#visor p small{display:block;color:#bbb;font-size:13px}#visor a{color:#fff}
+#visor button{position:absolute;border:0;background:#ffffff22;color:#fff;width:48px;height:48px;border-radius:50%;font-size:24px}
+#visor .x{top:max(12px,env(safe-area-inset-top));right:12px}#visor .a{left:10px;top:50%}#visor .s{right:10px;top:50%}
 #petalos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
 @media(max-width:820px){
@@ -277,10 +296,11 @@ footer .otra{margin-top:18px;border:1px solid #ffffff55;background:none;border-r
     <h2>¡Feliz cumpleaños, <i>Anea</i>!</h2>
     <p>Y buen viaje a los dos. Horarios orientativos: confirma horarios y precios con cada lugar, el hotel y la isla antes de ir.</p>
     <button type="button" class="otra" id="otra">Abrir el sobre otra vez</button>
-    <small>Videos de la portada y las postales: <a href="https://www.pexels.com/license/">Pexels</a> (Luis Adolfo Burgos, Enrique, Hiurich G., Aaron Hairston, Taryn Elliott, Adrien JACTA y otros autores). Las islas son escenas de referencia.</small>
+    <small>Fotos y videos: <a href="https://www.pexels.com/license/">Pexels</a> (Luis Adolfo Burgos, Enrique, Hiurich G., Aaron Hairston, Taryn Elliott, Adrien JACTA y otros autores). Las islas son escenas de referencia.</small>
   </div>
 </footer>
 
+<div id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada"><img alt=""><p></p><button type="button" class="x" aria-label="Cerrar">×</button><button type="button" class="a" aria-label="Foto anterior">‹</button><button type="button" class="s" aria-label="Foto siguiente">›</button></div>
 <canvas id="petalos" aria-hidden="true"></canvas>
 
 <script>
@@ -374,6 +394,28 @@ const T=[
 ];
 /* portada de cada día: imagen y video corto */
 const P={17:'lima',18:'sanpedro',19:'cupulas',20:'centro',21:'corales',22:'playa',23:'islas',24:'bocagrande'};
+/* fotos reales de cada lugar: [archivo, qué se ve, crédito, id de Pexels o página] */
+const EN='Enrique · Pexels (fotograma de video)';
+const F={
+'17-3':[['miraflores','Los acantilados de Miraflores y la Costa Verde','Pexels',22484275],['costa-verde','El malecón sobre el mar, en Miraflores','Pexels',16539881]],
+'18-7':[['calle-centro','Una calle del centro histórico','Pexels',13804522]],
+'18-7-0':[['torre','La Torre del Reloj, entrada a la ciudad amurallada','Pexels',13836085]],
+'18-7-2':[['sanpedro','La Plaza de San Pedro Claver, vista desde el aire',EN,3940078]],
+'18-8':[['atardecer-mar','Atardecer sobre el mar en Cartagena','Pexels',41615875]],
+'19-1-0':[['balcones','Balcones de madera del centro, como los de los Siete Infantes','Pexels',41441555],['buganvilla','Buganvillas sobre los techos','Pexels',11837424]],
+'19-4':[['cupulas','Las cúpulas que se ven desde la azotea',EN,3940061],['tejados','Los tejados del centro hacia el mar','Pexels',33553690]],
+'19-5':[['calle-catedral','Calles iluminadas con la catedral al fondo','Pexels',13804517]],
+'19-7':[['calle-catedral2','Calle del centro con la torre de la catedral','Pexels',17745834]],
+'20-1-2':[['castillo-bandera','La parte más alta del castillo, junto a la bandera','Pexels',16960987]],
+'20-5':[['calle-color','Casas de colores en el centro','Pexels',13767911]],
+'20-7':[['bahia','La bahía de Cartagena, por donde navega el catamarán','Pexels','amanecer-cartagena-de-indias-colombia-15618305'],['atardecer','Atardecer sobre la bahía','Luis Adolfo Burgos · Pexels (fotograma)',4299532]],
+'21-5':[['playa','Playa con palmeras en Cartagena (referencia: no es Corona Island)','Pexels',26728030]],
+'23-4':[['bocagrande','Bocagrande, la zona del hotel','Pexels (fotograma de video)',19258325]]};
+/* lugar exacto para abrir sus fotos reales en Google Maps */
+const Q={'17-2':'Miraflores, Lima','17-3':'Larcomar, Lima','18-3':'Nía Bakery, Cartagena','18-4-0':'Camellón de los Mártires, Cartagena','18-4-1':'Parque del Centenario, Cartagena','18-4-2':'Calle de la Sierpe, Getsemaní, Cartagena','18-4-3':'Plaza de la Trinidad, Getsemaní, Cartagena','18-4-4':'Calle San Juan, Getsemaní, Cartagena','18-5':'La Cocina de Pepina, Cartagena','18-7-0':'Torre del Reloj, Cartagena','18-7-1':'Portal de los Dulces, Cartagena','18-7-2':'Plaza de San Pedro Claver, Cartagena','18-7-3':'Calle de Don Sancho, Cartagena','18-7-4':'Plaza de Santo Domingo, Cartagena','18-8':'Baluarte de Santo Domingo, Cartagena','18-9':'Plaza de la Trinidad, Getsemaní, Cartagena','19-1-0':'Calle de los Siete Infantes, Cartagena','19-1-1':'La Serrezuela, Cartagena','19-2':'Sabine Bistró & Lounge, Cartagena','19-4':'Alyzia Rooftop, Hotel Movich, Cartagena','19-6':'Alma, Hotel Casa San Agustín, Cartagena','19-7':'Alquímico, Cartagena','20-1':'Castillo San Felipe de Barajas, Cartagena','20-2':'Las Botas Viejas, Cartagena','20-3':'Museo del Chocolate, Cartagena','20-4':'Juan del Mar, Cartagena','20-5-0':'Las Bóvedas, Cartagena','20-5-1':'Calle de la Cochera del Hobo, Cartagena','20-5-3':'Plaza Fernández de Madrid, Cartagena','20-8':'Candé, Cartagena','21-2':'Muelle La Bodeguita, Cartagena','21-5':'Corona Island, Islas del Rosario','23-3':'Club Náutico de Manga, Cartagena','23-5':'La Vitrola, Cartagena','24-1':'Aeropuerto Rafael Núñez, Cartagena'};
+const FL=[];
+const fotos=(k,chico)=>{const L=F[k];if(!L)return'';return `<div class="fotos${L.length===1?' una':''}">${L.map(f=>{const n=FL.push(f)-1;return `<button type="button" data-f="${n}" aria-label="Ampliar foto: ${f[1]}"><img src="fotos/${f[0]}.jpg" alt="${f[1]}" loading="lazy"><span>${f[1]}</span></button>`}).join('')}</div>`};
+const real=k=>Q[k]?`<a class="real" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(Q[k])}" target="_blank" rel="noopener">Ver fotos reales del lugar ↗</a>`:'';
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const K='ctg-feb-hecho';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 if(!S.v2){const o=S;S={v2:0};for(const k in o){const [d,j]=k.split('-').map(Number);if(d===18)S['18-'+(j+1)]=o[k];else if(d===17){if(j===5)S['18-0']=o[k];else if(j<3)S[k]=o[k]}else S[k]=o[k]}S.v2='si';try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
@@ -412,12 +454,22 @@ $('days').innerHTML=D.map((x,i)=>`<section class="day${x.b?' bday':''}" id="dia-
  <div class="portada"><img src="videos/${P[x.d]}.jpg" alt="" loading="lazy"><div class="in"><div class="fecha">${x.w}<span>${x.d}</span>feb</div><div><h2>${x.t}</h2><p>${x.s}</p>${x.w2?`<span class="where">${x.w2}</span>`:''}</div></div></div>
  ${x.b?cumple:''}
  <ol>${x.a.map((a,j)=>{const id=x.d+'-'+j,on=S[id];return `<li class="${a[4]||''}${on?' done':''}"><span class="t">${a[0]}</span><span class="dot" style="background:${a[4]==='b'?'#e6197a':C[i]}"></span>
- <div class="c"><h3>${a[1]}</h3><label><input type="checkbox" data-id="${id}" ${on?'checked':''} aria-label="Hecho: ${a[1]}"> Hecho</label>${a[2]?`<p>${a[2]}</p>`:''}${a[5]?`<span class="go">→ Cómo llegar: ${a[5]}</span>`:''}${Array.isArray(a[7])?`<div class="ruta">${a[7].map((p,n)=>`<div class="rp"><i>${n+1}</i><p><b>${p[0]}</b>${p[1]}<span class="foto"><b>Foto:</b> ${p[2]}</span></p></div>`).join('')}</div>`:a[7]?`<p class="foto"><b>Foto:</b> ${a[7]}</p>`:''}${a[6]?`<p class="ella"><b>Para ella:</b> ${a[6]}</p>`:''}${a[3]?`<em>${a[3]}</em>`:''}</div></li>`}).join('')}</ol></section>`).join('');
+ <div class="c"><h3>${a[1]}</h3><label><input type="checkbox" data-id="${id}" ${on?'checked':''} aria-label="Hecho: ${a[1]}"> Hecho</label>${fotos(id)}${a[2]?`<p>${a[2]}</p>`:''}${real(id)}${a[5]?`<span class="go">→ Cómo llegar: ${a[5]}</span>`:''}${Array.isArray(a[7])?`<div class="ruta">${a[7].map((p,n)=>`<div class="rp"><i>${n+1}</i><p><b>${p[0]}</b>${p[1]}<span class="foto"><b>Foto:</b> ${p[2]}</span>${fotos(id+'-'+n)}${real(id+'-'+n)}</p></div>`).join('')}</div>`:a[7]?`<p class="foto"><b>Foto:</b> ${a[7]}</p>`:''}${a[6]?`<p class="ella"><b>Para ella:</b> ${a[6]}</p>`:''}${a[3]?`<em>${a[3]}</em>`:''}</div></li>`}).join('')}</ol></section>`).join('');
 $('tips').innerHTML=T.map(t=>`<div class="tip"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
 const total=D.reduce((n,x)=>n+x.a.length,0);
 const upd=()=>{const n=Object.values(S).filter(v=>v===true).length;$('ptxt').textContent=`${n} de ${total} hechos`;$('pbar').style.width=(n/total*100)+'%'};
 $('days').addEventListener('change',e=>{const b=e.target;if(!b.dataset.id)return;S[b.dataset.id]=b.checked;b.closest('li').classList.toggle('done',b.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(er){}upd();if(b.checked){const r=b.getBoundingClientRect();lluvia(18,r.left+r.width/2,r.top)}});
 upd();
+
+/* visor de fotos */
+const vi=$('visor'),vimg=vi.querySelector('img'),vp=vi.querySelector('p');let vn=0,antes=null;
+function ver(n){vn=(n+FL.length)%FL.length;const f=FL[vn];vimg.src='fotos/'+f[0]+'.jpg';vimg.alt=f[1];vp.textContent=f[1];const sm=document.createElement('small');sm.textContent='Foto: '+f[2]+' · ';const a=document.createElement('a');a.href=typeof f[3]==='number'?'https://www.pexels.com/photo/'+f[3]+'/':'https://www.pexels.com/video/'+f[3]+'/';a.textContent='ver original';a.target='_blank';a.rel='noopener';sm.append(a);vp.append(sm)}
+function cierra(){vi.classList.remove('on');document.body.style.overflow='';if(antes)antes.focus()}
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;antes=b;ver(+b.dataset.f);vi.classList.add('on');document.body.style.overflow='hidden';vi.querySelector('.x').focus()});
+vi.querySelector('.x').onclick=cierra;vi.querySelector('.a').onclick=()=>ver(vn-1);vi.querySelector('.s').onclick=()=>ver(vn+1);
+vi.addEventListener('click',e=>{if(e.target===vi||e.target===vimg)cierra()});
+addEventListener('keydown',e=>{if(!vi.classList.contains('on'))return;if(e.key==='Escape')cierra();if(e.key==='ArrowLeft')ver(vn-1);if(e.key==='ArrowRight')ver(vn+1)});
+let tx=0;vi.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});vi.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)ver(vn+(d<0?1:-1))});
 
 /* pétalos de buganvilla */
 const cv=$('petalos'),cx=cv.getContext('2d');let pet=[],corre=false;
