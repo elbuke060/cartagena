@@ -50,3 +50,17 @@
  .m-ahora{order:-1}
  .mapa .m-pie .play{flex:1}
 }
+
+/* tarjeta de video en el mapa */
+.m-video{position:absolute;left:12px;top:12px;z-index:3;width:min(46%,340px);margin:0;border-radius:16px;overflow:hidden;background:#083c43;box-shadow:0 10px 28px #0008;opacity:0;transform:translateY(-10px) scale(.96);transform-origin:top left;transition:opacity .4s,transform .4s;pointer-events:none}
+.m-video.on{opacity:1;transform:none;pointer-events:auto}
+.m-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b4f57}
+.m-video i{display:block;height:3px;background:#f5b915;transform-origin:left;transform:scaleX(0)}
+.m-video.on i{animation:m-vbar 6.5s linear forwards}
+@keyframes m-vbar{to{transform:scaleX(1)}}
+.m-video figcaption{padding:8px 12px 10px}
+.m-video b{display:block;font-size:15px;line-height:1.25}
+.m-video small{display:block;margin-top:2px;font-size:12px;color:#cfe9ea}
+.m-video a{color:#fff}
+@media(max-width:820px){.m-video{width:min(62%,300px)}.m-video figcaption{padding:6px 10px 8px}.m-video b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.m-video{transition:opacity .2s;transform:none}.m-video.on i{animation:none;transform:scaleX(1)}}

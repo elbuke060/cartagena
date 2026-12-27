@@ -20,6 +20,23 @@ const ZONAS=[['Centro amurallado',-2.4,7.2,3,60],['Getsemaní',3.6,1.6,3,60],['B
 /* lima y bogota viven en el mapa del continente (C), con sus coordenadas reales */
 const C=M.cont.p,P={...M.p,...M.lima.p,lima:C.lima,bogota:C.bogota},LEJOS={lima:'Lima',bogota:'Bogotá'};let conti=false;
 const escena=()=>conti?2:dia===LIMA?1:0,lugar=l=>conti?C[l]:LEJOS[l]?null:P[l];
+/* videos cortos de cada lugar: [archivo, título, autor, página en Pexels, ¿solo de referencia?] */
+const PX='https://www.pexels.com/video/';
+const CLIP={
+'17-13:00':['lima','Miraflores desde el aire','Aaron Hairston',PX+'lima-aerial-19909707/'],
+'18-16:50':['sanpedro','Plaza de San Pedro Claver','Enrique',PX+'aerial-historic-drone-colombia-3940078/'],
+'18-17:25':['plaza','Las plazas del centro histórico','Enrique',PX+'aerial-historic-drone-colombia-3940084/'],
+'18-17:50':['atardecer','Atardecer sobre la bahía','Luis Adolfo Burgos',PX+'colombia-atardecer-botes-centrohistorico-4299532/'],
+'19-10:30':['sandiego','Las calles de San Diego','Enrique',PX+'aerial-historic-drone-colombia-3940070/'],
+'19-17:15':['cupulas','Las cúpulas al caer la tarde','Enrique',PX+'aerial-historic-drone-colombia-3940061/'],
+'20-13:00':['centro','La ciudad amurallada desde el aire','Enrique',PX+'drone-footage-of-cartagena-city-3940064/'],
+'20-14:35':['sandiego','Balcones y buganvillas de San Diego','Enrique',PX+'aerial-historic-drone-colombia-3940070/'],
+'20-16:30':['bahia','La bahía de Cartagena','',PX+'amanecer-cartagena-de-indias-colombia-15618305/'],
+'21-09:00':['corales','Agua turquesa entre manglares','Taryn Elliott',PX+'drone-footage-of-a-beautiful-scenery-of-a-tropical-island-6003442/',1],
+'21-13:00':['isla','Una isla del Caribe','Adrien JACTA',PX+'hotels-on-island-13086629/',1],
+'22-08:00':['playa','Playa de arena blanca y mar turquesa','',PX+'drone-footage-of-a-beach-in-the-caribbean-12021278/',1],
+'23-08:00':['islas','Islas en el mar Caribe','Hiurich G.',PX+'aerial-view-of-a-small-tropical-island-13330454/',1],
+'23-16:30':['bocagrande','Bocagrande, donde está el hotel','',PX+'cartagena-4k-19258325/']};
 const dias=Object.keys(V).map(Number),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 $('#m-dias').innerHTML=dias.map(d=>`<button type="button" data-d="${d}" aria-pressed="false">${V[d][0]} ${d}</button>`).join('');
@@ -176,7 +193,17 @@ function general(){
   const as=vista.clientWidth/vista.clientHeight||1,ex=Math.max((b-a)/Math.min(1.5,as),(d-c)*.95,5);
   Object.assign(cG,{x:(a+b)/2,z:(c+d)/2+ex*.1,r:ex*1.8,ph:.8,th:0});mano.sig=false;cT.th-=Math.round(cT.th/(2*Math.PI))*2*Math.PI;pedir();
 }
-function marcar(){
+/* tarjeta de video: aparece al llegar a un lugar con clip y se reproduce unos segundos */
+const vb=document.createElement('figure');vb.className='m-video';vb.innerHTML='<video muted playsinline loop preload="none"></video><i></i><figcaption><b></b><small></small></figcaption>';vista.append(vb);
+const vv=vb.querySelector('video'),VER=6.5;vv.muted=true;
+const clipDe=()=>CLIP[dia+'-'+paradas[pos][1]];
+function ocultar(){vb.classList.remove('on');vv.pause()}
+function clip(){const c=clipDe();if(!c)return ocultar();
+  if(vv.dataset.s!==c[0]){vv.dataset.s=c[0];vv.poster='videos/'+c[0]+'.jpg';vv.src='videos/'+c[0]+'.mp4'}
+  vb.querySelector('b').textContent=c[1]+(c[4]?' (imagen de referencia)':'');
+  const s=vb.querySelector('small');s.textContent='Video: '+(c[2]||'autor en Pexels')+' · ';const a=document.createElement('a');a.href=c[3];a.textContent='Pexels';a.target='_blank';a.rel='noopener';s.append(a);
+  vb.classList.remove('on');void vb.offsetWidth;vb.classList.add('on');try{vv.currentTime=0}catch(_){}const p=vv.play();if(p)p.catch(()=>{})}
+function marcar(){clip();
   const p=paradas[pos];$('#m-hora').textContent=`${p[1]} · parada ${pos+1} de ${paradas.length}`;$('#m-tit').textContent=p[2];$('#m-det').textContent=p[3];
   lista.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-current',i===pos);if(i===pos&&lista.scrollHeight>lista.clientHeight+4)lista.scrollTo({top:b.offsetTop-lista.offsetTop-90,behavior:quieto?'auto':'smooth'})});
   if(!quieto&&$('.m-ahora').animate)$('.m-ahora').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});
@@ -184,7 +211,7 @@ function marcar(){
 }
 function acercar(){const l=paradas[pos][0],p=P[l];conti=!!LEJOS[l];Object.assign(cG,{x:p[0],z:-p[1],r:radio(l),ph:.95});mano.sig=true;pedir()}
 function ir(i){parar();if(i!==pos&&!quieto)apar=0;pos=k=i;u=0;fase='fin';marcar();acercar()}
-function tocar(){if(pos>=paradas.length-1){pos=k=0;marcar()}k=pos;u=0;fase='pausa';espera=quieto?2:1.1;andando=true;acercar();boton()}
+function tocar(){if(pos>=paradas.length-1){pos=k=0;marcar()}k=pos;u=0;fase='pausa';espera=clipDe()?VER:quieto?2:1.1;andando=true;acercar();boton()}
 function parar(){andando=false;boton()}
 function boton(){play.textContent=andando?'Pausar':fase==='meta'?(dia<24?'Siguiente día':'Repetir'):u>0?'Seguir':'Ver recorrido'}
 play.onclick=()=>{if(andando)return parar();if(fase==='meta')return elegir(dia<24?dia+1:17,true);if(u>0){andando=true;mano.sig=true;boton();pedir()}else tocar()};
@@ -197,7 +224,7 @@ $('#m-mas').onclick=()=>zoom(.65);$('#m-menos').onclick=()=>zoom(1.5);$('#m-todo
 /* ---------- gestos: 1 dedo gira, 2 dedos acercan y mueven, botón derecho mueve ---------- */
 const dedos=new Map();
 const mover=(dx,dy)=>{const s=cG.r*.0013,c=Math.cos(cG.th),n=Math.sin(cG.th);cG.x-=(dx*c+dy*n)*s;cG.z-=(-dx*n+dy*c)*s;mano.sig=false};
-vista.addEventListener('pointerdown',e=>{if(e.target.closest('button,.m-pie'))return;dedos.set(e.pointerId,[e.clientX,e.clientY]);try{vista.setPointerCapture(e.pointerId)}catch(_){}});
+vista.addEventListener('pointerdown',e=>{if(e.target.closest('button,.m-pie,.m-video'))return;dedos.set(e.pointerId,[e.clientX,e.clientY]);try{vista.setPointerCapture(e.pointerId)}catch(_){}});
 vista.addEventListener('pointermove',e=>{const a=dedos.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];
   if(dedos.size>1){const o=[...dedos].find(q=>q[0]!==e.pointerId)[1],d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);if(d1>10)zoom(d0/d1);mover(dx/2,dy/2)}
   else if(e.buttons&2||e.shiftKey)mover(dx,dy);
@@ -226,9 +253,9 @@ function cuadro(t){
   if(!W||!H){medir();if(!W||!H){setTimeout(pedir,300);return}}
   let modo='walk',donde,sube=0;
   if(andando){
-    if(fase==='pausa'){espera-=dt;if(espera<=0){if(k>=rutas.length){fase='meta';andando=false;boton();LEJOS[paradas[pos][0]]?acercar():general()}else{fase='va';u=0;conti=rutas[k].modo==='plane'}}}
+    if(fase==='pausa'){espera-=dt;if(espera<=0){if(k>=rutas.length){fase='meta';andando=false;boton();LEJOS[paradas[pos][0]]?acercar():general()}else{fase='va';u=0;conti=rutas[k].modo==='plane';ocultar()}}}
     else if(fase==='va'){const T=rutas[k],s=quieto?1:dt/Math.min(9,Math.max(2.2,1.4+Math.sqrt(T.tot)*.55));u=Math.min(1,u+s);
-      if(u>=1){k++;pos=k;u=0;fase='pausa';espera=k>=rutas.length?1.6:quieto?2.4:1.7;marcar();acercar()}}
+      if(u>=1){k++;pos=k;u=0;fase='pausa';espera=k>=rutas.length?1.6:quieto?2.4:1.7;marcar();if(clipDe())espera=Math.max(espera,VER);acercar()}}
   }
   if(fase==='va'){const T=rutas[k],e=u*u*(3-2*u),[p,i]=en(T,e*T.tot);donde=p;modo=T.modo;const d=T.p[Math.min(T.p.length-1,i+0)].clone().sub(T.p[i-1]);const r=Math.atan2(-d.z,d.x);sube=Math.atan2(d.y,Math.hypot(d.x,d.z))*.8;let dr=((r-rumbo+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;rumbo+=dr*Math.min(1,dt*9);
     if(mano.sig){cG.x=p.x;cG.z=p.z;const m=Math.sin(Math.PI*Math.min(1,Math.max(0,e)));const r0=radio(paradas[k][0]),r1=radio(paradas[k+1][0]),base=Math.min(150,Math.max(7,T.tot*(T.modo==='plane'?.55:.5)));cG.r=r0+(r1-r0)*e+Math.max(0,base-Math.max(r0,r1))*m;cG.ph=.88}}
