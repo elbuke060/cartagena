@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>Cartagena del 17 al 24 de febrero</title>
-<meta name="claude:search" content="Itinerario de viaje de una semana en febrero por Cartagena de Indias, Colombia, con un sobre sorpresa que se abre al entrar, portada de video, cuenta regresiva y una línea de tiempo día por día con horarios, comidas y cómo llegar. Incluye un día de cumpleaños con pastel de velas para soplar y una tarjeta para raspar, dos noches en una isla del Caribe y un mapa 3D animado con videos cortos de cada lugar. Las actividades muestran fotos grandes que se amplían en un visor y enlaces a las fotos reales de cada lugar. Colores del Caribe: turquesa profundo, buganvillas y dorado de atardecer.">
+<meta name="claude:search" content="Itinerario de viaje de una semana en febrero por Cartagena de Indias, Colombia, con un sobre sorpresa que se abre al entrar, portada de video, cuenta regresiva y una línea de tiempo día por día con horarios, comidas y cómo llegar. Incluye un día de cumpleaños con pastel de velas para soplar y una tarjeta para raspar, dos noches en una isla del Caribe y un mapa 3D animado con videos cortos de cada lugar. Tiene un panel de hoy con lo que toca y lo que sigue, listas para marcar reservas, maleta y documentos, y las actividades muestran fotos grandes que se amplían en un visor y enlaces a las fotos reales de cada lugar. Colores del Caribe: turquesa profundo, buganvillas y dorado de atardecer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
@@ -179,6 +179,44 @@ footer small a{color:#fff}
 footer .otra{margin-top:18px;border:1px solid #ffffff55;background:none;border-radius:99px;padding:0 20px;min-height:44px;color:#fff;font-weight:800}
 
 
+
+/* panel hoy */
+.hoy{background:var(--bg);padding:clamp(28px,4vw,48px) 0 8px}
+.hoy .caja{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 50px #05434b1a}
+.hoy .izq{background:var(--sea);color:#fff;padding:clamp(22px,3vw,36px);display:grid;align-content:space-between;gap:18px;position:relative;overflow:hidden}
+.hoy .izq::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#f2b33d55,#0000 70%)}
+.hoy small{font-weight:800;color:var(--sand);font-size:14px}
+.hoy h2{font-size:clamp(28px,3.6vw,42px);margin-top:4px}
+.hoy .izq p{margin:8px 0 0;color:#d4ebea}
+.hoy .ir{justify-self:start;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--gold);color:#10292d;font-weight:800;text-decoration:none;position:relative;z-index:1}
+.hoy .der{padding:clamp(18px,2.6vw,30px);display:grid;gap:10px;align-content:start}
+.hoy .der h3{font:800 15px/1.2 "Nunito Sans",sans-serif;color:var(--soft)}
+.paso2{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:12px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.paso2.ya{background:var(--bd);border-color:var(--bug)}
+.paso2 b{font-variant-numeric:tabular-nums}
+.paso2 span{display:block;font-weight:800}
+.paso2 em{display:block;font-style:normal;color:var(--soft);font-size:14px;margin-top:2px}
+li.ahora .c{outline:3px solid var(--gold);outline-offset:3px}
+li.ahora .t::after{content:"Ahora";display:block;font-size:12px;color:var(--bug)}
+/* antes de viajar */
+.prep{padding:clamp(36px,5vw,64px) 0}
+.prep h2{font-size:clamp(32px,4.6vw,52px)}
+.prep .sub{color:var(--soft);margin:10px 0 20px;max-width:46em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 18px;min-height:44px;font-weight:800}
+.tabs button[aria-selected=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.tabs button i{font-style:normal;color:var(--bug);margin-left:6px}
+.tabs button[aria-selected=true] i{color:var(--gold)}
+.lista2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+.lista2::before{display:none}
+.lista2 li{display:block;padding:0}
+.lista2 label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);cursor:pointer;min-height:44px;transition:background .2s,opacity .2s}
+.lista2 input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--bug)}
+.lista2 b{display:block}
+.lista2 small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.lista2 .urg{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:#fff;background:var(--bug);border-radius:99px;padding:2px 10px}
+.lista2 li.ok label{opacity:.6}.lista2 li.ok b{text-decoration:line-through}
+@media(max-width:820px){.hoy .caja{grid-template-columns:minmax(0,1fr)}}
 /* fotos de cada lugar */
 .fotos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:10px 0 4px}
 .fotos button{position:relative;display:block;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--line);aspect-ratio:3/2;cursor:zoom-in}
@@ -257,6 +295,13 @@ footer .otra{margin-top:18px;border:1px solid #ffffff55;background:none;border-r
 
 <nav aria-label="Días del viaje"><div class="scroll" id="nav"></div></nav>
 
+<section class="hoy" id="hoy" aria-live="polite">
+  <div class="wrap"><div class="caja">
+    <div class="izq"><div><small id="h-cuando">Antes del viaje</small><h2 id="h-tit">El viaje empieza el miércoles 17</h2><p id="h-txt"></p></div><a class="ir" id="h-ir" href="#dia-17">Ver el día</a></div>
+    <div class="der"><h3 id="h-sub">Lo primero</h3><div id="h-pasos"></div></div>
+  </div></div>
+</section>
+
 <section class="semana" id="semana">
   <div class="wrap">
     <h2>La semana en postales</h2>
@@ -291,6 +336,15 @@ footer .otra{margin-top:18px;border:1px solid #ffffff55;background:none;border-r
   <div class="key"><span><i style="background:var(--meal)"></i>Comidas</span><span><i style="background:var(--isl)"></i>Corona Island</span><span><i style="background:var(--bd);border-color:var(--bug)"></i>Cumpleaños</span><span><i style="border-style:dashed"></i>Vuelos y traslados</span></div>
   <div id="days"></div>
 </main>
+
+<section class="prep" id="prep">
+  <div class="wrap">
+    <h2>Antes de viajar</h2>
+    <p class="sub">Lo que hay que dejar listo entre los dos. Se marca aquí y queda guardado en este teléfono.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <ul class="lista2" id="lista2"></ul>
+  </div>
+</section>
 
 <section class="tips">
   <div class="wrap">
@@ -432,7 +486,7 @@ if(!S.v2){const o=S;S={v2:0};for(const k in o){const [d,j]=k.split('-').map(Numb
 if(!S.v3){for(let n=8;n>4;n--)if(S['20-'+n]!==undefined){S['20-'+(n+1)]=S['20-'+n];delete S['20-'+n]}S.v3='si'}
 const $=id=>document.getElementById(id);
 const nav=$('nav');
-nav.innerHTML=D.map(x=>`<a href="#dia-${x.d}">${x.w} <b>${x.d}</b></a>`).join('');
+nav.innerHTML=D.map(x=>`<a href="#dia-${x.d}">${x.w} <b>${x.d}</b></a>`).join('')+'<a href="#prep">Pendientes</a>';
 
 /* reproduce un video; si el navegador lo bloquea, muestra ▶ */
 function rep(v){if(quieto)return;const p=v.play();const c=v.closest('.vbox,.post,.m-video,.hero');if(p)p.then(()=>c&&c.classList.remove('bloq')).catch(()=>c&&c.classList.add('bloq'))}
@@ -487,6 +541,36 @@ vi.querySelector('.x').onclick=cierra;vi.querySelector('.a').onclick=()=>ver(vn-
 vi.addEventListener('click',e=>{if(e.target===vi||e.target===vimg)cierra()});
 addEventListener('keydown',e=>{if(!vi.classList.contains('on'))return;if(e.key==='Escape')cierra();if(e.key==='ArrowLeft')ver(vn-1);if(e.key==='ArrowRight')ver(vn+1)});
 let tx=0;vi.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});vi.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)ver(vn+(d<0?1:-1))});
+
+/* listas antes de viajar */
+const LI={
+ 'Reservas':[['Corona Island, dos noches','Dom 21 a mar 23. Pregunta muelle, hora de regreso del martes y qué comidas incluye.','Ya'],['Alma, cena de cumpleaños','Vie 19, 20:00. Mesa en el patio, postre con vela y serenata.','Ya'],['Hotel para el sáb 20 y el mar 23','Que la noche del martes quede reservada, al volver de la isla.','Ya'],['Catamarán al atardecer','Sáb 20, 16:30. Confirma el muelle.','Enero'],['Candé','Sáb 20, 20:00. Pregunta la hora del show.','Enero'],['Juan del Mar','Sáb 20, 13:00.','Enero'],['La Vitrola','Mar 23, 20:00.','Enero'],['Alyzia Rooftop','Vie 19, 17:15. Mesa con vista a la cúpula.','Enero'],['Sorpresa del desayuno','Avisa al hotel: torta pequeña y flores para el vie 19.','Feb'],['Taller del Museo del Chocolate','Escríbeles para confirmar la hora del sáb 20.','Feb']],
+ 'Maleta':[['Pasaporte o DNI','De los dos, vigentes.'],['Ropa fresca y una muda elegante','Para la cena del cumpleaños.'],['Traje de baño','Mejor dos: el snorkel es antes del check-in en la isla.'],['Bloqueador biodegradable','Obligatorio en las islas.'],['Sombrero y lentes de sol',''],['Zapatos cómodos','El castillo y el centro se recorren a pie.'],['Chaqueta ligera','Para el catamarán: hay brisa en el agua.'],['Pastillas para el mareo','Para los botes a la isla.'],['Repelente',''],['Cargador y batería externa',''],['Pesos colombianos en efectivo','Tasa portuaria, taxis y propinas.'],['Regalo de cumpleaños','Bien escondido.']],
+ 'Documentos':[['Check-MIG','Formulario de Migración Colombia, si lo piden antes de volar.'],['Pasajes impresos o en el celular','Lima, Cartagena y Bogotá.'],['Reservas en el celular','Hotel, Corona Island y restaurantes.'],['Seguro de viaje',''],['Avisar al banco','Que las tarjetas funcionen en Colombia.']]};
+const KL='ctg-lista';let SL={};try{SL=JSON.parse(localStorage.getItem(KL))||{}}catch(e){}
+let tab='Reservas';
+function pinta(){const n=t=>LI[t].filter((x,i)=>SL[t+i]).length;
+ $('tabs').innerHTML=Object.keys(LI).map(t=>`<button type="button" role="tab" aria-selected="${t===tab}" data-t="${t}">${t}<i>${n(t)}/${LI[t].length}</i></button>`).join('');
+ $('lista2').innerHTML=LI[tab].map((x,i)=>{const id=tab+i,on=!!SL[id],u=x[2]==='Ya'?'Reservar ya':x[2]==='Enero'?'En enero':x[2]==='Feb'?'Una semana antes':'';return `<li class="${on?'ok':''}"><label><input type="checkbox" data-l="${id}" ${on?'checked':''}><span><b>${x[0]}</b>${x[1]?`<small>${x[1]}</small>`:''}${u?`<span class="urg">${u}</span>`:''}</span></label></li>`}).join('')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;pinta()}});
+$('lista2').addEventListener('change',e=>{const b=e.target;SL[b.dataset.l]=b.checked;try{localStorage.setItem(KL,JSON.stringify(SL))}catch(er){}pinta();hoy();if(b.checked){const r=$('lista2').getBoundingClientRect();lluvia(14,r.left+r.width/2,r.top+40)}});
+pinta();
+
+/* panel hoy: qué toca ahora y qué sigue */
+function hoy(){const now=new Date(),y=2027,mm=1;const at=(d,t)=>{const [h,m]=t.split(':').map(Number);return new Date(y,mm,d,h,m)};
+ const todo=[];D.forEach(x=>x.a.forEach((a,j)=>todo.push({d:x.d,w:x.w,j,a,t:at(x.d,a[0])})));
+ for(const l of document.querySelectorAll('li.ahora'))l.classList.remove('ahora');
+ const paso=(e,ya)=>`<div class="paso2${ya?' ya':''}"><b>${e.a[0]}</b><div><span>${e.a[1]}</span>${e.a[5]?`<em>Cómo llegar: ${e.a[5]}</em>`:e.a[2]?`<em>${e.a[2].split('. ')[0]}.</em>`:''}</div></div>`;
+ if(now<todo[0].t){const dd=Math.ceil((new Date(y,mm,17)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  $('h-cuando').textContent=dd>1?`Faltan ${dd} días`:'Mañana empieza';$('h-tit').textContent='El viaje empieza el miércoles 17';
+  const pend=LI.Reservas.filter((x,i)=>!SL['Reservas'+i]).length;$('h-txt').textContent=pend?`Quedan ${pend} reservas por hacer: están abajo, en «Antes de viajar».`:'Todas las reservas están hechas. Solo falta la maleta.';
+  $('h-ir').href=pend?'#prep':'#dia-17';$('h-ir').textContent=pend?'Ver pendientes':'Ver el primer día';$('h-sub').textContent='El primer día';$('h-pasos').innerHTML=todo.slice(0,3).map(e=>paso(e)).join('');return}
+ if(now>at(24,'23:59')){$('h-cuando').textContent='Después del viaje';$('h-tit').textContent='Un viaje para recordar';$('h-txt').textContent='Todo lo que vivieron sigue aquí, día por día.';$('h-pasos').innerHTML='';$('h-sub').textContent='';return}
+ let k=todo.findIndex(e=>e.t>now);if(k<0)k=todo.length;const cur=todo[k-1],nx=todo.slice(k,k+2);
+ $('h-cuando').textContent=`${cur.w} ${cur.d} de febrero · ahora`;$('h-tit').textContent=cur.a[1];$('h-txt').textContent=cur.a[2]||'';$('h-ir').href='#dia-'+cur.d;$('h-ir').textContent='Ver el día';
+ $('h-sub').textContent=nx.length?'Ahora y lo que sigue':'Ahora';$('h-pasos').innerHTML=paso(cur,true)+nx.map(e=>paso(e)).join('');
+ const li=document.querySelectorAll('#dia-'+cur.d+' > ol > li')[cur.j];if(li)li.classList.add('ahora')}
+hoy();setInterval(hoy,60000);
 
 /* pétalos de buganvilla */
 const cv=$('petalos'),cx=cv.getContext('2d');let pet=[],corre=false;
