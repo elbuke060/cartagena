@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>Cartagena del 17 al 24 de febrero</title>
-<meta name="claude:search" content="Itinerario de viaje de una semana en febrero por Cartagena de Indias, Colombia, con un sobre sorpresa que se abre al entrar, portada de video, cuenta regresiva y una línea de tiempo día por día con horarios, comidas y cómo llegar. Incluye un día de cumpleaños con pastel de velas para soplar y una tarjeta para raspar, dos noches en una isla del Caribe y un mapa 3D animado con videos cortos de cada lugar. Tiene un panel de hoy con lo que toca y lo que sigue, listas para marcar reservas, maleta (con enlaces para comprar cada cosa y atajos desde cada día) y documentos, y las actividades muestran fotos grandes que se amplían en un visor y enlaces a las fotos reales de cada lugar. Colores del Caribe: turquesa profundo, buganvillas y dorado de atardecer.">
+<meta name="claude:search" content="Itinerario de viaje de una semana en febrero por Cartagena de Indias, Colombia, con un sobre sorpresa que se abre al entrar, portada de video, cuenta regresiva y una línea de tiempo día por día con horarios, comidas y cómo llegar. Incluye un día de cumpleaños con pastel de velas para soplar y una tarjeta para raspar, dos noches en una isla del Caribe y un mapa 3D animado con videos cortos de cada lugar. Tiene un panel de hoy con lo que toca y lo que sigue, listas para marcar reservas, maleta (con enlaces para comprar cada cosa y atajos desde cada día) y documentos, una sección útil con conversor de pesos, registro de gastos, notas, emergencias y frases, y las actividades muestran fotos grandes que se amplían en un visor y enlaces a las fotos reales de cada lugar. Colores del Caribe: turquesa profundo, buganvillas y dorado de atardecer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
@@ -229,6 +229,35 @@ li.ahora .t::after{content:"Ahora";display:block;font-size:12px;color:var(--bug)
 .lleva b{color:var(--soft);margin-right:2px}
 .lleva button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 12px;min-height:36px;font-size:14px;font-weight:700}
 .lleva button:hover{border-color:var(--bug);color:var(--bug)}
+
+/* útil en el viaje */
+.util{background:var(--deep);color:#fff;padding:clamp(40px,5vw,72px) 0}
+.util h2{font-size:clamp(32px,4.6vw,52px)}
+.util .sub{color:#cde7e6;margin:10px 0 24px;max-width:46em}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ucard{background:#0a3d44;border:1px solid #ffffff1f;border-radius:22px;padding:20px}
+.ucard h3{font:800 19px/1.2 "Nunito Sans",sans-serif;margin-bottom:12px;color:var(--sand)}
+.ucard p,.ucard li{color:#d4ebea}
+.ucard label{display:grid;gap:4px;font-size:14px;font-weight:700;color:#cde7e6;margin-bottom:10px}
+.ucard input,.ucard select,.ucard textarea{font:16px "Nunito Sans",sans-serif;color:#10292d;background:#fffaf2;border:0;border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+.ucard textarea{min-height:120px;resize:vertical}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.big{font:clamp(26px,3vw,34px)/1.1 "DM Serif Display",serif;color:#fff;margin:6px 0 2px}
+.ucard small{color:#9fbcbd;font-size:13px}
+.btn{border:0;border-radius:12px;background:var(--gold);color:#10292d;font-weight:800;min-height:44px;padding:0 16px}
+.gastos{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;max-height:260px;overflow:auto}
+.gastos::before{display:none}
+.gastos li{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;gap:8px;align-items:center;padding:8px 10px;background:#ffffff10;border-radius:12px}
+.gastos li span small{display:block}
+.gastos button{border:0;background:none;color:#ff8cc0;font-size:20px;min-height:36px}
+.tot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-weight:800}
+.sos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sos::before{display:none}
+.sos li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:0}
+.sos a{display:inline-grid;place-content:center;min-width:64px;min-height:44px;border-radius:12px;background:var(--bug);color:#fff;font-weight:800;text-decoration:none;padding:0 10px}
+.frases{list-style:none;margin:0;padding:0;display:grid;gap:8px}.frases::before{display:none}
+.frases li{display:block;padding:0}.frases b{color:#fff}
+.instalar{margin-top:16px}
 /* fotos de cada lugar */
 .fotos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:10px 0 4px}
 .fotos button{position:relative;display:block;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--line);aspect-ratio:3/2;cursor:zoom-in}
@@ -274,6 +303,12 @@ li.ahora .t::after{content:"Ahora";display:block;font-size:12px;color:var(--bug)
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="mapa.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#032a30">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="icon" href="icono-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cartagena">
 </head>
 <body>
 
@@ -355,6 +390,59 @@ li.ahora .t::after{content:"Ahora";display:block;font-size:12px;color:var(--bug)
     <p class="sub">Lo que hay que dejar listo entre los dos. Se marca aquí y queda guardado en este teléfono.</p>
     <div class="tabs" role="tablist" id="tabs"></div>
     <ul class="lista2" id="lista2"></ul>
+  </div>
+</section>
+
+<section class="util" id="util">
+  <div class="wrap">
+    <h2>Útil en el viaje</h2>
+    <p class="sub">Para usar allá: convertir precios, anotar lo que gastan y tener a mano los datos importantes. Todo se guarda en este teléfono y la página funciona sin internet una vez abierta.</p>
+    <div class="ugrid">
+      <div class="ucard">
+        <h3>Conversor de pesos</h3>
+        <div class="fila"><label>Pesos colombianos<input id="cv-cop" type="number" inputmode="decimal" value="50000"></label><label>Soles<input id="cv-pen" type="number" inputmode="decimal"></label></div>
+        <p class="big" id="cv-usd"></p>
+        <label>Cambio: 1 sol = pesos colombianos<input id="cv-tasa" type="number" inputmode="decimal" value="1100"></label>
+        <small>El cambio es aproximado: ponlo al día con el que te den en la casa de cambio. Un dólar son unos 3,7 soles.</small>
+      </div>
+      <div class="ucard">
+        <h3>Gastos del viaje</h3>
+        <div class="fila"><label>Qué fue<input id="g-que" type="text" placeholder="Taxi al castillo"></label><label>Pesos<input id="g-cop" type="number" inputmode="decimal" placeholder="25000"></label></div>
+        <div class="fila"><label>Quién pagó<select id="g-quien"><option>Yo</option><option>Anea</option><option>Los dos</option></select></label><label>&nbsp;<button type="button" class="btn" id="g-add">Agregar gasto</button></label></div>
+        <ul class="gastos" id="g-lista"></ul>
+        <div class="tot"><span id="g-tot-cop">Total: 0 pesos</span><span id="g-tot-pen">0 soles</span></div>
+      </div>
+      <div class="ucard">
+        <h3>Datos importantes</h3>
+        <label>Códigos de reserva, teléfonos del hotel y de la isla, dirección…<textarea id="notas" placeholder="Hotel OZ Grand: …&#10;Corona Island: …&#10;Alma, reserva a nombre de: …"></textarea></label>
+        <small>Se guarda solo al escribir.</small>
+      </div>
+      <div class="ucard">
+        <h3>Emergencias en Colombia</h3>
+        <ul class="sos">
+          <li><a href="tel:123">123</a><span>Línea única de emergencias: policía, ambulancia y bomberos.</span></li>
+          <li><a href="tel:112">112</a><span>Policía desde un celular.</span></li>
+        </ul>
+        <p>En la isla, avisen siempre al personal. Si se pierde un documento, el consulado del Perú en Colombia emite el documento de viaje: búsquenlo en gob.pe.</p>
+      </div>
+      <div class="ucard">
+        <h3>Para entenderse en la costa</h3>
+        <ul class="frases">
+          <li><b>¿Qué más?</b> · ¿Cómo estás?</li>
+          <li><b>Bacano / chévere</b> · Genial.</li>
+          <li><b>Ajá</b> · Sirve para todo: sí, entonces, claro.</li>
+          <li><b>¿Cuánto vale?</b> · ¿Cuánto cuesta? Pregúntalo siempre antes.</li>
+          <li><b>Seño / mi amor</b> · Así les hablan los vendedores: es trato de cortesía.</li>
+          <li><b>Tinto</b> · Café negro, no vino.</li>
+          <li><b>La cuenta, por favor</b> · Revisa si ya incluye la propina: suele ser el 10 %.</li>
+        </ul>
+      </div>
+      <div class="ucard">
+        <h3>Tenerla como app</h3>
+        <p>En el iPhone: botón Compartir → «Agregar a inicio». En Android: menú ⋮ → «Instalar app» o «Agregar a la pantalla principal». Así se abre con un toque, también sin señal en la isla.</p>
+        <button type="button" class="btn instalar" id="instalar" hidden>Instalar en este teléfono</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -498,7 +586,7 @@ if(!S.v2){const o=S;S={v2:0};for(const k in o){const [d,j]=k.split('-').map(Numb
 if(!S.v3){for(let n=8;n>4;n--)if(S['20-'+n]!==undefined){S['20-'+(n+1)]=S['20-'+n];delete S['20-'+n]}S.v3='si'}
 const $=id=>document.getElementById(id);
 const nav=$('nav');
-nav.innerHTML=D.map(x=>`<a href="#dia-${x.d}">${x.w} <b>${x.d}</b></a>`).join('')+'<a href="#prep">Pendientes</a><a href="#prep" data-m="pas">Maleta</a>';
+nav.innerHTML=D.map(x=>`<a href="#dia-${x.d}">${x.w} <b>${x.d}</b></a>`).join('')+'<a href="#prep">Pendientes</a><a href="#prep" data-m="pas">Maleta</a><a href="#util">Útil</a>';
 
 /* reproduce un video; si el navegador lo bloquea, muestra ▶ */
 function rep(v){if(quieto)return;const p=v.play();const c=v.closest('.vbox,.post,.m-video,.hero');if(p)p.then(()=>c&&c.classList.remove('bloq')).catch(()=>c&&c.classList.add('bloq'))}
@@ -610,6 +698,28 @@ function hoy(){const now=new Date(),y=2027,mm=1;const at=(d,t)=>{const [h,m]=t.s
  $('h-sub').textContent=nx.length?'Ahora y lo que sigue':'Ahora';$('h-pasos').innerHTML=paso(cur,true)+nx.map(e=>paso(e)).join('');
  const li=document.querySelectorAll('#dia-'+cur.d+' > ol > li')[cur.j];if(li)li.classList.add('ahora')}
 hoy();setInterval(hoy,60000);
+
+/* conversor */
+const KU='ctg-util';let U={};try{U=JSON.parse(localStorage.getItem(KU))||{}}catch(e){}
+const guardaU=()=>{try{localStorage.setItem(KU,JSON.stringify(U))}catch(e){}};
+const fmt=(n,d=0)=>Number(n||0).toLocaleString('es-PE',{maximumFractionDigits:d});
+const cop=$('cv-cop'),pen=$('cv-pen'),tasa=$('cv-tasa');if(U.tasa)tasa.value=U.tasa;
+const T1=()=>+tasa.value||1100;
+function deCop(){pen.value=cop.value?(cop.value/T1()).toFixed(2):'';$('cv-usd').textContent=cop.value?`${fmt(cop.value)} pesos ≈ ${fmt(cop.value/T1(),2)} soles ≈ ${fmt(cop.value/T1()/3.7,2)} dólares`:''}
+cop.addEventListener('input',deCop);pen.addEventListener('input',()=>{cop.value=pen.value?Math.round(pen.value*T1()):'';deCop()});
+tasa.addEventListener('input',()=>{U.tasa=tasa.value;guardaU();deCop();pintaG()});deCop();
+/* gastos */
+U.g=U.g||[];
+function pintaG(){$('g-lista').innerHTML=U.g.map((g,i)=>`<li><span>${g.q.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}<small>${g.w} · ${g.d}</small></span><b>${fmt(g.c)}</b><button type="button" data-g="${i}" aria-label="Borrar gasto">×</button></li>`).reverse().join('');
+ const t=U.g.reduce((a,g)=>a+g.c,0);$('g-tot-cop').textContent=`Total: ${fmt(t)} pesos`;$('g-tot-pen').textContent=`≈ ${fmt(t/T1(),2)} soles`}
+$('g-add').addEventListener('click',()=>{const c=+$('g-cop').value;if(!c)return $('g-cop').focus();const d=new Date();U.g.push({q:$('g-que').value.trim()||'Gasto',c,w:$('g-quien').value,d:d.toLocaleDateString('es-PE',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})});guardaU();$('g-que').value='';$('g-cop').value='';pintaG()});
+$('g-lista').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&confirm('¿Borrar este gasto?')){U.g.splice(+b.dataset.g,1);guardaU();pintaG()}});pintaG();
+/* notas */
+const no=$('notas');no.value=U.n||'';no.addEventListener('input',()=>{U.n=no.value;guardaU()});
+/* app instalable y sin internet (solo en la página de GitHub) */
+let pedir=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedir=e;$('instalar').hidden=false});
+$('instalar').addEventListener('click',()=>{if(pedir){pedir.prompt();pedir=null;$('instalar').hidden=true}});
+if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* pétalos de buganvilla */
 const cv=$('petalos'),cx=cv.getContext('2d');let pet=[],corre=false;
