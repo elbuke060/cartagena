@@ -782,7 +782,8 @@ function ics(dias,nombre){const p=n=>String(n).padStart(2,'0');
   L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(a[1]),'TRIGGER:-PT30M','END:VALARM','END:VEVENT')});
  L.push('END:VCALENDAR');
  const out=L.map(l=>{let r='',u=l;while(u.length>60){r+=u.slice(0,60)+'\r\n ';u=u.slice(60)}return r+u}).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/calendar'}));a.download=nombre;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+ if(window.claude&&claude.use){claude.use('downloads').then(dl=>{if(dl)return dl.save({filename:nombre,data:new Blob([out],{type:'text/calendar'})});baja()}).catch(()=>{});return}
+ baja();function baja(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/calendar'}));a.download=nombre;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}}
 
 /* pétalos de buganvilla */
 const cv=$('petalos'),cx=cv.getContext('2d');let pet=[],corre=false;
