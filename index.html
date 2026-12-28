@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>Cartagena del 17 al 24 de febrero</title>
-<meta name="claude:search" content="Itinerario de viaje de una semana en febrero por Cartagena de Indias, Colombia, con un sobre sorpresa que se abre al entrar, portada de video, cuenta regresiva y una línea de tiempo día por día con horarios, comidas y cómo llegar. Incluye un día de cumpleaños con pastel de velas para soplar y una tarjeta para raspar, dos noches en una isla del Caribe y un mapa 3D animado con videos cortos de cada lugar. Tiene un panel de hoy con lo que toca y lo que sigue, listas para marcar reservas, maleta (con enlaces para comprar cada cosa y atajos desde cada día) y documentos, una sección útil con conversor de pesos, registro de gastos, notas, emergencias y frases, y las actividades muestran fotos grandes que se amplían en un visor y enlaces a las fotos reales de cada lugar. Colores del Caribe: turquesa profundo, buganvillas y dorado de atardecer.">
+<meta name="claude:search" content="Itinerario de viaje de una semana en febrero por Cartagena de Indias, Colombia, con un sobre sorpresa que se abre al entrar, portada de video, cuenta regresiva y una línea de tiempo día por día con horarios, comidas y cómo llegar. Incluye un día de cumpleaños con pastel de velas para soplar y una tarjeta para raspar, dos noches en una isla del Caribe y un mapa 3D animado con videos cortos de cada lugar. Tiene un calendario de la semana que se puede guardar en el calendario del teléfono, un panel de hoy con lo que toca y lo que sigue, listas para marcar reservas, maleta (con enlaces para comprar cada cosa y atajos desde cada día) y documentos, una sección útil con conversor de pesos, registro de gastos, notas, emergencias y frases, y las actividades muestran fotos grandes que se amplían en un visor y enlaces a las fotos reales de cada lugar. Colores del Caribe: turquesa profundo, buganvillas y dorado de atardecer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
@@ -258,6 +258,36 @@ li.ahora .t::after{content:"Ahora";display:block;font-size:12px;color:var(--bug)
 .frases{list-style:none;margin:0;padding:0;display:grid;gap:8px}.frases::before{display:none}
 .frases li{display:block;padding:0}.frases b{color:#fff}
 .instalar{margin-top:16px}
+
+
+.tit-it{font-size:clamp(32px,4.6vw,52px);margin-top:clamp(40px,5vw,64px)}
+.sub-it{color:var(--soft);margin:10px 0 0;max-width:44em}
+nav .sep{flex:none;width:1px;align-self:stretch;margin:8px 6px;background:var(--line)}
+.semcal{grid-template-columns:repeat(8,minmax(168px,1fr))}
+/* calendario */
+.cal{padding:clamp(36px,5vw,64px) 0 8px}
+.cal .cab{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.cal h2{font-size:clamp(32px,4.6vw,52px)}
+.cal .sub{color:var(--soft);margin:10px 0 0;max-width:40em}
+.cal .btn{min-height:48px;padding:0 20px;border-radius:99px}
+.semcal{display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.col{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column}
+.col header{padding:12px 12px 10px;background:var(--sea);color:#fff}
+.col.bd header{background:var(--bug)}
+.col header small{display:block;font-weight:800;color:var(--sand);font-size:13px}
+.col.bd header small{color:#ffe3ef}
+.col header b{font:28px/1 "DM Serif Display",serif;font-weight:400}
+.col header span{display:block;font-size:13px;margin-top:4px;color:#e3f0ef;line-height:1.25}
+.col ul{list-style:none;margin:0;padding:6px;display:grid;gap:4px;flex:1}
+.col ul::before{display:none}
+.col li{display:block;padding:0}
+.col li button{display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:6px;font-size:13px;line-height:1.3;min-height:36px}
+.col li button:hover{background:var(--line)}
+.col li button b{font-variant-numeric:tabular-nums;color:var(--soft)}
+.col li.m button{background:var(--meal)}.col li.i button{background:var(--isl)}.col li.b button{background:var(--bd)}
+.col li.hecho button{opacity:.5;text-decoration:line-through}
+.col .ics{border:0;border-top:1px solid var(--line);background:none;min-height:40px;font-size:13px;font-weight:800;color:var(--bug)}
+li.salto .c{animation:brilla 2s ease}
 /* fotos de cada lugar */
 .fotos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:10px 0 4px}
 .fotos button{position:relative;display:block;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--line);aspect-ratio:3/2;cursor:zoom-in}
@@ -357,6 +387,14 @@ li.ahora .t::after{content:"Ahora";display:block;font-size:12px;color:var(--bug)
   </div>
 </section>
 
+<section class="cal" id="calendario">
+  <div class="wrap">
+    <div class="cab"><div><h2>La semana en calendario</h2><p class="sub">Toca una actividad para ir a ella. Guarda el viaje en el calendario de tu teléfono: cada actividad trae el lugar, cómo llegar y un aviso 30 minutos antes.</p></div>
+    <button type="button" class="btn" id="ics-todo">Agregar todo a mi calendario</button></div>
+    <div class="semcal" id="semcal"></div>
+  </div>
+</section>
+
 <section class="mapa" id="mapa">
   <div class="wrap">
     <h2>El recorrido en 3D</h2>
@@ -378,7 +416,9 @@ li.ahora .t::after{content:"Ahora";display:block;font-size:12px;color:var(--bug)
   </div>
 </section>
 
-<main class="wrap">
+<main class="wrap" id="itinerario">
+  <h2 class="tit-it">El itinerario, día por día</h2>
+  <p class="sub-it">Cada actividad con su hora, cómo llegar y qué pedir. Marquen lo que ya hicieron.</p>
   <div class="prog"><span id="ptxt">0 de 0 hechos</span><div class="bar"><i id="pbar"></i></div></div>
   <div class="key"><span><i style="background:var(--meal)"></i>Comidas</span><span><i style="background:var(--isl)"></i>Corona Island</span><span><i style="background:var(--bd);border-color:var(--bug)"></i>Cumpleaños</span><span><i style="border-style:dashed"></i>Vuelos y traslados</span></div>
   <div id="days"></div>
@@ -390,6 +430,13 @@ li.ahora .t::after{content:"Ahora";display:block;font-size:12px;color:var(--bug)
     <p class="sub">Lo que hay que dejar listo entre los dos. Se marca aquí y queda guardado en este teléfono.</p>
     <div class="tabs" role="tablist" id="tabs"></div>
     <ul class="lista2" id="lista2"></ul>
+  </div>
+</section>
+
+<section class="tips" id="consejos">
+  <div class="wrap">
+    <h2>Consejos para el viaje</h2>
+    <div class="grid" id="tips"></div>
   </div>
 </section>
 
@@ -446,12 +493,6 @@ li.ahora .t::after{content:"Ahora";display:block;font-size:12px;color:var(--bug)
   </div>
 </section>
 
-<section class="tips">
-  <div class="wrap">
-    <h2>Antes de ir</h2>
-    <div class="grid" id="tips"></div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
@@ -586,7 +627,7 @@ if(!S.v2){const o=S;S={v2:0};for(const k in o){const [d,j]=k.split('-').map(Numb
 if(!S.v3){for(let n=8;n>4;n--)if(S['20-'+n]!==undefined){S['20-'+(n+1)]=S['20-'+n];delete S['20-'+n]}S.v3='si'}
 const $=id=>document.getElementById(id);
 const nav=$('nav');
-nav.innerHTML=D.map(x=>`<a href="#dia-${x.d}">${x.w} <b>${x.d}</b></a>`).join('')+'<a href="#prep">Pendientes</a><a href="#prep" data-m="pas">Maleta</a><a href="#util">Útil</a>';
+nav.innerHTML=D.map(x=>`<a href="#dia-${x.d}">${x.w} <b>${x.d}</b></a>`).join('')+'<i class="sep" aria-hidden="true"></i><a href="#calendario">Calendario</a><a href="#mapa">Mapa</a><a href="#prep">Pendientes</a><a href="#prep" data-m="pas">Maleta</a><a href="#consejos">Consejos</a><a href="#util">Útil</a>';
 
 /* reproduce un video; si el navegador lo bloquea, muestra ▶ */
 function rep(v){if(quieto)return;const p=v.play();const c=v.closest('.vbox,.post,.m-video,.hero');if(p)p.then(()=>c&&c.classList.remove('bloq')).catch(()=>c&&c.classList.add('bloq'))}
@@ -720,6 +761,28 @@ const no=$('notas');no.value=U.n||'';no.addEventListener('input',()=>{U.n=no.val
 let pedir=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedir=e;$('instalar').hidden=false});
 $('instalar').addEventListener('click',()=>{if(pedir){pedir.prompt();pedir=null;$('instalar').hidden=true}});
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* calendario de la semana y exportación .ics */
+function pintaCal(){$('semcal').innerHTML=D.map(x=>`<div class="col${x.b?' bd':''}"><header><small>${x.w}</small><b>${x.d}</b><span>${x.t}</span></header><ul>${x.a.map((a,j)=>`<li class="${a[4]||''}${S[x.d+'-'+j]?' hecho':''}"><button type="button" data-ir="${x.d}-${j}"><b>${a[0]}</b><span>${a[1]}</span></button></li>`).join('')}</ul><button type="button" class="ics" data-ics="${x.d}">Agregar este día</button></div>`).join('')}
+pintaCal();$('days').addEventListener('change',pintaCal);
+$('semcal').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){const [d,j]=b.dataset.ir.split('-');const li=document.querySelectorAll('#dia-'+d+' > ol > li')[+j];if(li){li.scrollIntoView({behavior:quieto?'auto':'smooth',block:'center'});li.classList.remove('salto');void li.offsetWidth;li.classList.add('salto')}return}
+ const c=e.target.closest('[data-ics]');if(c)ics(D.filter(x=>x.d===+c.dataset.ics),'cartagena-'+c.dataset.ics+'-feb.ics')});
+$('ics-todo').addEventListener('click',()=>ics(D,'viaje-cartagena.ics'));
+function ics(dias,nombre){const p=n=>String(n).padStart(2,'0');
+ /* Lima y Cartagena están en UTC-5 todo el año: se guarda en hora universal */
+ const utc=(d,t)=>{const [h,m]=t.split(':').map(Number);const x=new Date(Date.UTC(2027,1,d,h+5,m));return `${x.getUTCFullYear()}${p(x.getUTCMonth()+1)}${p(x.getUTCDate())}T${p(x.getUTCHours())}${p(x.getUTCMinutes())}00Z`};
+ const esc=t=>String(t||'').replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cartagena//Itinerario//ES','CALSCALE:GREGORIAN','X-WR-CALNAME:Cartagena 17-24 feb'];
+ for(const x of dias)x.a.forEach((a,j)=>{const sig=x.a[j+1];let fin=sig?sig[0]:null;const [h,m]=a[0].split(':').map(Number);
+  let mins=fin?((+fin.split(':')[0])*60+(+fin.split(':')[1]))-(h*60+m):60;if(mins<=0||mins>150)mins=Math.min(Math.max(mins,30),150);if(!fin)mins=60;
+  const e=new Date(Date.UTC(2027,1,x.d,h+5,m+mins));const fe=`${e.getUTCFullYear()}${p(e.getUTCMonth()+1)}${p(e.getUTCDate())}T${p(e.getUTCHours())}${p(e.getUTCMinutes())}00Z`;
+  const desc=[a[2],a[5]?'Cómo llegar: '+a[5]:'',a[6]?'Para ella: '+a[6]:'',a[3]].filter(Boolean).join('\n');
+  L.push('BEGIN:VEVENT','UID:ctg-'+x.d+'-'+j+'@cartagena','DTSTAMP:'+utc(17,'00:00'),'DTSTART:'+utc(x.d,a[0]),'DTEND:'+fe,'SUMMARY:'+esc(a[1]));
+  if(desc)L.push('DESCRIPTION:'+esc(desc));if(Q[x.d+'-'+j])L.push('LOCATION:'+esc(Q[x.d+'-'+j]));
+  L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(a[1]),'TRIGGER:-PT30M','END:VALARM','END:VEVENT')});
+ L.push('END:VCALENDAR');
+ const out=L.map(l=>{let r='',u=l;while(u.length>60){r+=u.slice(0,60)+'\r\n ';u=u.slice(60)}return r+u}).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/calendar'}));a.download=nombre;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 /* pétalos de buganvilla */
 const cv=$('petalos'),cx=cv.getContext('2d');let pet=[],corre=false;
